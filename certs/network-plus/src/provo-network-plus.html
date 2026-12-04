@@ -401,6 +401,56 @@ html.mobile .dg::after{content:"Swipe sideways to see the whole diagram.";displa
 :root{--pvm-accent:#2258A9;--pvm-accent-strong:#2258A9;--pvm-good:#2E8657;--pvm-bad:#C23A3A;}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]):not(.light){--pvm-accent:#6EA4E8;--pvm-accent-strong:#2F6CC4;--pvm-good:#4DBA80;--pvm-bad:#F07070;}}
 :root[data-theme="dark"],:root.dark{--pvm-accent:#6EA4E8;--pvm-accent-strong:#2F6CC4;--pvm-good:#4DBA80;--pvm-bad:#F07070;}
+.dd-tile{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.dd-tile.sel{outline:3px solid var(--pick);outline-offset:1px}
+.dd-tile.dd-src{opacity:.4}
+.dd-ghost{position:fixed;z-index:1000;pointer-events:none;opacity:.92;box-shadow:0 6px 18px rgba(0,0,0,.2);transform:rotate(-2deg)}
+.dd-armed .dd-target{outline:2px dashed var(--pick);outline-offset:2px}
+.dd-target.over{background:var(--pick-bg)!important;outline:2px solid var(--pick)}
+.kf-t{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 10px;font:600 .88rem var(--font-body)}
+.kf-t.own-s{border-color:var(--pv1);color:var(--pv1)} .kf-t.own-r{border-color:var(--pv2);color:var(--pv2)} .kf-t.own-c{border-color:var(--pv5);color:var(--pv5)} .kf-t.own-k{border-color:var(--pv3);color:var(--pv3)}
+.kf-t span{color:var(--ink)}
+.kf-tray,.srt-tray{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1px dashed var(--line);border-radius:10px;min-height:52px;background:var(--sunk)}
+.kf-row{display:grid;grid-template-columns:1fr 130px 1fr;gap:10px;align-items:stretch}
+.kf-party{border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.kf-party h5{margin:0;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.kf-ca{margin:0 auto 10px;max-width:420px;border-color:var(--pv5)}
+.kf-slot{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;border:1.5px dashed var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:64px}
+.kf-slot small{font-size:.8rem;color:var(--muted);font-weight:600}
+.kf-n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--surface);font-size:.7rem;margin-right:3px}
+.kf-slot .kf-fill{color:var(--muted);font-size:.85rem}
+.kf-slot.filled{border-style:solid}
+.kf-slot.ok{border-color:var(--ok);background:var(--ok-bg)} .kf-slot.bad{border-color:var(--bad);background:var(--bad-bg)}
+.kf-wire{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.kf-line{width:100%;height:0;border-top:2px dashed var(--muted);position:relative}
+.kf-line::after{content:"";position:absolute;right:-2px;top:-7px;border:6px solid transparent;border-left:9px solid var(--muted)}
+.kf-line span{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.kf-mal{display:flex;flex-direction:column;align-items:center;color:var(--bad);text-align:center;line-height:1.1}
+.kf-mal small{color:var(--muted);font-size:.72rem}
+.kf-steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.kf-step.on{border-color:var(--pick);background:var(--pick-bg);font-weight:700} .kf-step.ok{color:var(--ok)}
+.srt-t{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 11px;font:600 .88rem var(--font-body)}
+.srt-t.ok{border-color:var(--ok);background:var(--ok-bg)} .srt-t.bad{border-color:var(--bad);background:var(--bad-bg)}
+.srt-bins{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.srt-bin{border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--surface);min-height:150px}
+.srt-bin h5{margin:0;font-size:1rem;display:flex;align-items:center;gap:5px} .srt-bin small{color:var(--muted)}
+.srt-bin[data-bin=sym]{border-top:4px solid var(--pv3)} .srt-bin[data-bin=asym]{border-top:4px solid var(--pv1)} .srt-bin[data-bin=hash]{border-top:4px solid var(--pv2)}
+.srt-in{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media (max-width:640px){ .kf-row{grid-template-columns:1fr} .kf-wire{flex-direction:row;padding:4px 0} .kf-line{flex:1} .srt-bins{grid-template-columns:1fr} }
+html.mobile .kf-row{grid-template-columns:1fr} html.mobile .kf-wire{flex-direction:row} html.mobile .kf-line{flex:1} html.mobile .srt-bins{grid-template-columns:1fr}
+.mp-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.mp-zone{border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.mp-zone p{margin:0;font-size:.92rem;flex:1}
+.mp-head{display:flex;align-items:center;gap:8px;color:var(--logo)} .mp-head b{color:var(--ink)}
+.kc-chain{display:flex;flex-direction:column;gap:6px}
+.kc-stage{display:flex;gap:10px;align-items:flex-start}
+.kc-n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--logo);color:#fff;display:grid;place-items:center;font-weight:700;margin-top:2px}
+.kc-slot{width:100%;min-height:44px;margin-top:4px}
+.kc-slot .kf-fill{color:var(--ink);font-size:.9rem}
+.kc-slot:not(.filled) .kf-fill{color:var(--muted)}
+.kc-pool{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding:10px;border:1px dashed var(--line);border-radius:10px;background:var(--sunk)}
+.kc-ev{text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 10px;font:.9rem var(--font-body)}
+.mp-slot{width:100%}
 .logsnip{font-family:var(--font-mono);font-size:.8rem;line-height:1.55;background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0 0;overflow-x:auto;white-space:pre;color:var(--ink);max-width:100%;font-weight:400}
 .logsnip .lt{color:var(--muted)}
 .logsnip .ls{color:var(--brand)}
@@ -1184,6 +1234,45 @@ function loadP(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catc
 let P = Object.assign({ports:{},items:{},subnet:[],ladderOrder:false,exams:[],acro:{},acroSecond:false,pbq:{}}, loadP());
 const mode = "student";
 function save(){ if(mode!=="student") return; try{ localStorage.setItem(KEY, JSON.stringify(P)); }catch(e){} }
+/* ---- Scoring rules (version 2) ----
+   One set of rules for every module, so mastery takes comparable work everywhere:
+   1. Two correct answers. An item is done after two correct answers in different question forms; where a question has
+      only one form (the exam-style bank), the second must come after at least GAP other questions.
+   2. One penalty. A miss takes one credit back from that item until it is done. Done items stay done until Reset or Prestige.
+   3. Labs count as one question form, never the only one. In the modules scored on exam-style questions or subnet
+      skills, the labs are LAB_SHARE of the module and each needs LAB_ROUNDS first-try rounds.
+   Progress earned under the old rules is kept: migrateScore() records it in P.gf once, and Reset or Prestige clears it. */
+const SCORE_V=2, GAP=10, QCRED=2, LAB_ROUNDS=3, LAB_SHARE=.1;
+function gf(){ return P.gf||(P.gf={}); }
+function credDrop(box,key){ if(!box) return; if(key in box) delete box[key]; else { const k=Object.keys(box)[0]; if(k!==undefined) delete box[k]; } }
+function strengthTag(c,n,what){ c=Math.max(0,Math.min(c,n)); return `<span class="tag" title="${what}">strength <span class="strength">${"●".repeat(c)}${"○".repeat(n-c)}</span></span>`; }
+/* Runs when a profile saved under the old rules is first opened. It must not save: in Joplin the first route happens before the stored profile has loaded. */
+function migrateScore(){
+  if(P.sv===SCORE_V) return;
+  const any=o=>!!o&&Object.keys(o).length>0, g={};
+  g.pre=Object.values(P.items||{}).some(any)||any(P.bp)||any(P.acro)||any(P.ports)||any(P.snM)||any(P.secM)||any(P.toolM)||any(P.ladM)||any(P.qualM);
+  g.osi={}; Object.entries((P.items||{}).osi||{}).forEach(([id,ok])=>{ if(ok===true) g.osi[id]=1; });
+  g.media={}; Object.entries((P.items||{}).media||{}).forEach(([id,ok])=>{ if(ok===true) g.media[id]=1; });
+  g.bp=Object.assign({},P.bp||{});
+  g.qual={}; const oq=(P.items||{}).qualifier||{};
+  QUAL_GROUPS.forEach((G,k)=>{ const keys=Object.assign({},(P.qualM||{})[k]||{}); QUAL.forEach(it=>{ if(it.qual===G.q&&oq[it.id]===true) keys["q:"+it.id]=1; }); const c=Object.keys(keys).length; if(c>=4) g.qual[k]=1; else if(c) (g.qualB=g.qualB||{})[k]=Math.ceil(c*6/4)-c; }); /* partial progress is scaled from the old need of 4 to the new need of 6 */
+  P.gf=g;
+  toolState().forEach(x=>{ if(x.c>=TOOL_NEED) (P.toolD=P.toolD||{})[x.name]=1; });
+  ladderState().forEach(x=>{ if(x.c>=LADDER_NEED) (P.ladD=P.ladD||{})[x.k]=1; });
+  P.sv=SCORE_V;
+}
+/* Item credit by question form, shared by OSI (store "osi") and Media (store "med"). */
+function formDone(st,id){ return !!((gf()[st==="med"?"media":"osi"]||{})[id] || (P[st+"D"]||{})[id]); }
+function formCount(st,id){ return formDone(st,id)?QCRED:Math.min(Object.keys((P[st+"M"]||{})[id]||{}).length,QCRED); }
+function formCredit(st,id,form,ok){
+  if(mode!=="student") return;
+  const M_=(P[st+"M"]=P[st+"M"]||{}), b=(M_[id]=M_[id]||{});
+  if(ok){ b[form]=1; if(Object.keys(b).length>=QCRED) (P[st+"D"]=P[st+"D"]||{})[id]=1; }
+  else if(!formDone(st,id)) credDrop(b,form);
+  save();
+}
+/* Prefer a question form the item has no credit for yet. */
+function formPick(st,id,types){ const have=(P[st+"M"]||{})[id]||{}; const open=types.filter(([t])=>!have[t]); return wpick(open.length?open:types); }
 function rec(mod,id,ok){ if(mode!=="student") return; (P.items[mod] ||= {})[id]=ok; save(); }
 
 /* ================= UTIL ================= */
@@ -1241,7 +1330,7 @@ function choiceQ(area,cfg){
     fb.innerHTML = (inst?`<div class="v ok">Answer: ${esc(cfg.options[cfg.answer])}</div>`:`<div class="v ${ok?'ok':'bad'}">${ok?'Correct.':'Not quite. Correct answer: '+esc(cfg.options[cfg.answer])}</div>`)
       + (cfg.why?(cfg.whyNote?`<p>${cfg.whyNote}</p>`:"")+whyList({options:cfg.options,answer:cfg.answer,why:cfg.why,explain:cfg.explain,sel:inst?null:sel,mono:cfg.mono,display:order}):(cfg.explain?`<p>${cfg.explain}</p>`:""));
     fb.hidden=false; nextB.hidden=false; if(revB) revB.hidden=true;
-    if(!inst && cfg.onResult) cfg.onResult(ok);
+    if(!inst && cfg.onResult){ if(mode==="student") P.seq=(P.seq||0)+1; cfg.onResult(ok); }
     nextB.focus({preventScroll:true});
   }
   function choose(i){
@@ -1286,7 +1375,7 @@ function textQ(area,cfg){
     const head = inst||gaveUp ? `<div class="v ok">Answer: <span class="mono">${esc(cfg.answer)}</span></div>` : `<div class="v ${ok?'ok':'bad'}">${ok?'Correct.':'Not quite. Answer: <span class="mono">'+esc(cfg.answer)+'</span>'}</div>`;
     fb.innerHTML = head + `<ol class="steps">${cfg.steps.map(s=>`<li>${s}</li>`).join("")}</ol>`;
     fb.hidden=false; nextB.hidden=false; nextB.focus({preventScroll:true});
-    if(!inst && cfg.onResult) cfg.onResult(ok);
+    if(!inst && cfg.onResult){ if(mode==="student") P.seq=(P.seq||0)+1; cfg.onResult(ok); }
   }
   const chk=()=>{ if(done||!inp.value.trim()) return; finish(cfg.check(inp.value.trim()),false); };
   area.querySelector('[data-act="check"]')?.addEventListener("click",chk);
@@ -1318,17 +1407,17 @@ function mastery(id){
   const it=P.items[id]||{};
   const frac=(total)=>{ const c=Object.values(it).filter(Boolean).length; return {v:total?c/total:0,cap:`${c} of ${total} items correct`}; };
   switch(id){
-    case "concepts": case "routing": case "netops":{ const all=bpModQs(id), n=all.filter(q=>(P.bp||{})[q.id]).length; return {v:all.length?n/all.length:0,cap:`${n} of ${all.length} exam-style questions right`}; }
-    case "drill":{ const all=BANK.filter(q=>q.sk), n=all.filter(q=>(P.bp||{})[q.id]).length; return {v:n/all.length,cap:`${n} of ${all.length} exam-style questions right`}; }
-    case "acro":{ const l=acroActive(); const n=acroMastered(l); return {v:n/l.length,cap:`${n} of ${l.length} acronyms mastered`}; }
+    case "concepts": case "routing": case "netops":{ const all=bpModQs(id), n=all.filter(q=>bpC(q.id)>=QCRED).length, q=all.length?all.reduce((a,x)=>a+bpC(x.id),0)/(QCRED*all.length):0; return {v:labBlend(id,q),cap:`${n} of ${all.length} exam-style questions mastered`+labCap(id)}; }
+    case "drill":{ const all=BANK.filter(q=>q.sk), n=all.filter(q=>bpDr(q.id)).length; return {v:n/all.length,cap:`${n} of ${all.length} exam-style questions right`}; }
+    case "acro":{ const l=acroActive(); const n=acroMastered(l); return {v:l.reduce((a,x)=>a+(acroIsMastered(x.id)?4:Math.min(P.acro[x.id]||0,4)),0)/(4*l.length),cap:`${n} of ${l.length} acronyms mastered`}; }
     case "pbq":{ const st=PBQS.map(q=>pbqClears(q.id)); const done=st.filter(c=>c>=PBQ_NEED).length; const v=PBQS.reduce((a,q)=>a+pbqProgress(q.id),0)/PBQS.length; return {v,cap:`${done} of ${PBQS.length} PBQs mastered`}; }
-    case "ports":{ const n=PORTS.filter(portMastered).length; return {v:n/PORTS.length,cap:`${n} of ${PORTS.length} ports mastered`}; }
-    case "subnet":{ const pr=snPrefixes(); const done=pr.reduce((a,p)=>a+snDone(p),0); const n=pr.filter(snMastered).length; return {v:done/(pr.length*SN_SKILLS.length),cap:`${n} of ${pr.length} prefixes mastered`}; }
-    case "osi":{ const L=osiLayerState(); const done=L.filter(x=>x.mastered).length; const v=L.reduce((a,x)=>a+(x.mastered?1:x.c/x.n),0)/7; return {v,cap:`${done} of 7 layers mastered`}; }
-    case "qualifier":{ const Q=qualState(); const done=Q.filter(x=>x.mastered).length; const v=Q.reduce((a,x)=>a+Math.min(x.c,QUAL_NEED)/QUAL_NEED,0)/Q.length; return {v,cap:`${done} of ${Q.length} qualifiers mastered`}; }
+    case "ports":{ const n=PORTS.filter(portMastered).length; const box=id=>portCardMastered(id)?4:Math.min(P.ports[id]||0,4); return {v:PORTS.reduce((a,p)=>a+box("n:"+p.n)+box("p:"+p.p),0)/(8*PORTS.length),cap:`${n} of ${PORTS.length} ports mastered`}; }
+    case "subnet":{ const pr=snPrefixes(); const done=pr.reduce((a,p)=>a+snDone(p),0); const n=pr.filter(snMastered).length; return {v:labBlend("subnet",done/(pr.length*SN_SKILLS.length)),cap:`${n} of ${pr.length} prefixes mastered`+labCap("subnet")}; }
+    case "osi":{ const L=osiLayerState(); const done=L.filter(x=>x.mastered).length; const v=L.reduce((a,x)=>a+x.p,0)/7; return {v,cap:`${done} of 7 layers mastered`}; }
+    case "qualifier":{ const Q=qualState(); const done=Q.filter(x=>x.mastered).length; const v=Q.reduce((a,x)=>a+(x.mastered?1:Math.min(x.c,QUAL_NEED)/QUAL_NEED),0)/Q.length; return {v,cap:`${done} of ${Q.length} qualifiers mastered`}; }
     case "tools":{ const T=toolState(); const done=T.filter(x=>x.mastered).length; const v=T.reduce((a,x)=>a+Math.min(x.c,TOOL_NEED)/TOOL_NEED,0)/T.length; return {v,cap:`${done} of ${T.length} tools and commands mastered`}; }
     case "security":{ const done=SEC.filter(x=>secMastered(x.id)).length; const v=SEC.reduce((a,x)=>a+(secMastered(x.id)?1:Math.min(Object.keys(secItemKeys(x.id)).length,SEC_NEED)/SEC_NEED),0)/SEC.length; return {v,cap:`${done} of ${SEC.length} terms mastered`}; }
-    case "media":{ const G=mediaGroupState(); const done=G.filter(x=>x.mastered).length; const v=G.reduce((a,x)=>a+(x.mastered?1:x.c/x.n),0)/G.length; return {v,cap:`${done} of ${G.length} topics mastered`}; }
+    case "media":{ const G=mediaGroupState(); const done=G.filter(x=>x.mastered).length; const v=G.reduce((a,x)=>a+x.p,0)/G.length; return {v,cap:`${done} of ${G.length} topics mastered`}; }
     case "ladder":{ const L=ladderState(); const done=L.filter(x=>x.mastered).length; const v=L.reduce((a,x)=>a+Math.min(x.c,LADDER_NEED)/LADDER_NEED,0)/7; return {v,cap:`${done} of 7 steps mastered`}; }
     case "exam":{ const full=P.exams.filter(e=>e.total>=EXAM_FULL_MIN).slice(-EXAM_NEED); if(!full.length) return {v:0,cap:P.exams.length?"Take a 20- or 40-question exam to count":"No exams yet"}; const v=full.reduce((a,e)=>a+e.score/e.total,0)/EXAM_NEED; return {v,cap:`Last ${full.length} of ${EXAM_NEED} full exams · avg ${pct(full.reduce((a,e)=>a+e.score/e.total,0)/full.length)}%`}; }
     default: return null;
@@ -1451,7 +1540,7 @@ function viewHome(){
     </a>`;}).join("")}
   </div></section>`).join("")}</div>
   <p class="note" style="margin-top:14px">Progress saves in this browser only. To start over, open Progress and choose Reset all progress.</p>
-  <p class="note">Provo Network+ <span class="badge">v5.3.6</span> · © 2026 Benjamin Smith. All rights reserved.</p>`;
+  <p class="note">Provo Network+ <span class="badge">v5.4.0</span> · © 2026 Benjamin Smith. All rights reserved.</p>`;
 }
 
 /* ---- Ports ---- */
@@ -1461,7 +1550,7 @@ function portMastered(p){ return portCardMastered("n:"+p.n) && portCardMastered(
 function portCardIds(){ const a=PORTS.map(p=>"n:"+p.n); const ports=[...new Set(PORTS.map(p=>p.p))]; return a.concat(ports.map(p=>"p:"+p)); }
 function viewPorts(){
   const m=M("ports");
-  const head=()=>modHead(m)+`<p class="note" style="margin:-8px 0 14px;max-width:75ch">Each port is asked both ways: name → number and number → name. Each correct answer in a row adds a strength dot. Reach strength 4 on both directions to master a port. A mastered card stays mastered even if you miss it later; only Reset or Prestige clears it.</p>`;
+  const head=()=>modHead(m)+`<p class="note" style="margin:-8px 0 14px;max-width:75ch">Each port is asked both ways: name → number and number → name. Each correct answer adds a strength dot, and a miss takes one away. Reach strength 4 on both directions to master a port. A mastered card stays mastered even if you miss it later; only Reset or Prestige clears it.</p>`;
   const ids=portCardIds(); let last=null;
   function menu(){
     curKeys=null;
@@ -1491,13 +1580,13 @@ function viewPorts(){
     const area=$("#area");
     $("#portquit").addEventListener("click",()=>{ S.quit=true; finish(); });
     function grade(id,ok,label){ S.t++; if(ok) S.r++; else if(!S.missed.includes(label)) S.missed.push(label); scoreUpd(S.r,S.t);
-      if(mode==="student"){ P.ports[id]=ok?Math.min(4,(P.ports[id]||0)+1):0; if(P.ports[id]>=4){ P.portsM=P.portsM||{}; P.portsM[id]=true; } save(); } }
+      if(mode==="student"){ P.ports[id]=ok?Math.min(4,(P.ports[id]||0)+1):Math.max(0,(P.ports[id]||0)-1); if(P.ports[id]>=4){ P.portsM=P.portsM||{}; P.portsM[id]=true; } save(); } }
     function next(){
       if(S.t>=N) return finish();
       if(bpTurn("ports")) return bpAsk(area,"ports",S,next,"#portprog",N);
       $("#portprog").textContent=`Question ${S.t+1} of ${N}`;
       const id=pickId(); const box=P.ports[id]||0;
-      const meta=`<span class="tag dom" style="--c:${DOMC[1]}">${DOM[1]}</span><span class="tag" title="One dot per correct answer in a row. Strength 4 masters this card. A miss resets the dots, but a mastered card stays mastered.">Strength <span class="strength">${"●".repeat(box)}${"○".repeat(4-box)}</span></span>${portCardMastered(id)?`<span class="tag" style="color:var(--green);border-color:var(--green)">Mastered</span>`:""}`;
+      const meta=`<span class="tag dom" style="--c:${DOMC[1]}">${DOM[1]}</span><span class="tag" title="One dot per correct answer. Strength 4 masters this card. A miss takes one dot away, but a mastered card stays mastered.">Strength <span class="strength">${"●".repeat(box)}${"○".repeat(4-box)}</span></span>${portCardMastered(id)?`<span class="tag" style="color:var(--green);border-color:var(--green)">Mastered</span>`:""}`;
       const nextLabel=S.t+1>=N?"Finish":"Next";
       if(id.startsWith("n:")){
         const p=PORTS.find(x=>"n:"+x.n===id);
@@ -1611,7 +1700,7 @@ function viewSubnet(){
     curKeys=null;
     const n=snPrefixes().filter(snMastered).length;
     app.innerHTML=modHead(m,"",true)+`<div class="card"><h3 style="font-size:1.4rem">How progress works</h3>
-    <p style="margin:.4em 0">A prefix is mastered when you answer each of these correctly at least once for it: <b>prefix → mask</b>, <b>mask → prefix</b>, <b>usable hosts or total addresses</b>, a <b>network ID</b>, and a <b>broadcast ID</b>. Once done, a skill stays done even if you miss it later; only Reset or Prestige clears it.</p>
+    <p style="margin:.4em 0">A prefix is mastered when you answer each of these correctly at least once for it: <b>prefix → mask</b>, <b>mask → prefix</b>, <b>usable hosts or total addresses</b>, a <b>network ID</b>, and a <b>broadcast ID</b>. A miss takes that skill back until the prefix is mastered; a mastered prefix stays mastered until Reset or Prestige.</p>
     <p class="note" style="margin:.4em 0"><b>Why /16 to /30?</b> These prefixes keep the math in the third and fourth octets, where block sizes are easy to memorize and work out in your head. /31 is left out on purpose: the classic 2<sup>h</sup> − 2 formula says it has 0 usable hosts, but RFC 3021 lets both of its addresses be used as hosts on point-to-point links, with no network or broadcast address. That gives its host and broadcast questions two defensible answers, so it isn't graded.</p>
     <p class="note" style="margin:.6em 0 6px">${n} of ${snPrefixes().length} prefixes mastered. Hover a prefix to see which skills are done.</p>
     ${grid()}
@@ -1641,6 +1730,7 @@ function viewSubnet(){
       textQ(area,{...q,onResult:ok=>{ t++; if(ok) r++; scoreUpd(r,t);
         if(mode==="student"){ P.subnet.push(ok?1:0); if(P.subnet.length>20) P.subnet.shift();
           if(ok && f.tracked){ P.snM=P.snM||{}; const g=P.snM[f.p]=P.snM[f.p]||{}; g[f.type]=1; }
+          else if(!ok && f.tracked && !snMastered(f.p) && P.snM && P.snM[f.p]) delete P.snM[f.p][f.type];
           save(); }
         $("#snprog").textContent=`${snPrefixes().filter(snMastered).length} of ${snPrefixes().length} prefixes mastered`; },onNext:next});
     }
@@ -1681,42 +1771,44 @@ function mcq(it){ return {meta:domTag(it.d),prompt:esc(it.q),options:it.o,answer
 
 /* A layer is mastered once every item on it has been answered correctly; it then stays mastered until Reset or Prestige. */
 function osiLayerState(){
-  const it=P.items.osi||{}; P.osiL=P.osiL||{};
-  return [7,6,5,4,3,2,1].map(l=>{ const rows=OSI.filter(o=>o[2]===l); const c=rows.filter(o=>it[o[0]]===true).length;
-    if(c===rows.length) P.osiL[l]=true; return {l,n:rows.length,c,mastered:!!P.osiL[l]}; });
+  P.osiL=P.osiL||{};
+  return [7,6,5,4,3,2,1].map(l=>{ const rows=OSI.filter(o=>o[2]===l); const c=rows.filter(o=>formDone("osi",o[0])).length;
+    if(c===rows.length) P.osiL[l]=true; return {l,n:rows.length,c,p:P.osiL[l]?1:rows.reduce((a,o)=>a+formCount("osi",o[0]),0)/(QCRED*rows.length),mastered:!!P.osiL[l]}; });
 }
 function viewOSI(){
   const m=M("osi");
   const items=OSI.map(o=>({id:o[0],t:o[1],l:o[2],x:o[3]}));
   const S={r:0,t:0}; let last=null;
-  app.innerHTML=modHead(m)+`<p class="note" style="margin-top:-8px">Top to bottom: <b>All People Seem To Need Data Processing</b> (7 → 1). A layer is mastered when every item on it has been answered correctly.</p><div class="osi-strip" id="osistrip"></div><div id="area"></div>`;
+  app.innerHTML=modHead(m)+`<p class="note" style="margin-top:-8px">Top to bottom: <b>All People Seem To Need Data Processing</b> (7 → 1). A layer is mastered when every item on it has been answered correctly in two different question types. A miss takes one credit back until the item is done.</p><div class="osi-strip" id="osistrip"></div><div id="area"></div>`;
   const area=$("#area");
   function strip(){ const L=osiLayerState(); $("#osistrip").innerHTML=L.map(x=>`<div class="osi-chip ${x.mastered?"on":""}" title="${esc(OSI_LAYERS[7-x.l])}: ${x.mastered?"mastered":x.c+" of "+x.n+" correct"}"><b>${x.l}</b><span>${esc(OSI_LAYERS[7-x.l].slice(2))}</span><small>${x.mastered?"Mastered":x.c+"/"+x.n}</small></div>`).join(""); }
-  function weight(x){ const L=P.osiL||{}; const ok=(P.items.osi||{})[x.id]===true; return x.id===last?0:(L[x.l]?1:ok?2:5); }
+  function weight(x){ const L=P.osiL||{}; const ok=formDone("osi",x.id); return x.id===last?0:(L[x.l]?.5:ok?1:8); }
   function pick(pool){ const w=pool.map(weight); let t=w.reduce((a,b)=>a+b,0), r=Math.random()*t; for(let i=0;i<pool.length;i++){ r-=w[i]; if(r<=0) return pool[i]; } return pool[0]; }
   function others(l,n,exclude){ /* prefer neighbouring layers: they are the hard ones to tell apart */
     const near=shuffle(items.filter(x=>x.l!==l && Math.abs(x.l-l)<=2 && !exclude.includes(x.id)));
     const far=shuffle(items.filter(x=>x.l!==l && Math.abs(x.l-l)>2 && !exclude.includes(x.id)));
     return near.concat(far).slice(0,n);
   }
-  function grade(it,ok){ S.t++; if(ok) S.r++; scoreUpd(S.r,S.t); rec("osi",it.id,ok); const b=JSON.stringify(P.osiL||{}); strip(); if(JSON.stringify(P.osiL||{})!==b) save(); }
+  let curType="which";
+  function grade(it,ok){ S.t++; if(ok) S.r++; scoreUpd(S.r,S.t); rec("osi",it.id,ok); formCredit("osi",it.id,curType,ok); const b=JSON.stringify(P.osiL||{}); strip(); if(JSON.stringify(P.osiL||{})!==b) save(); }
   const lname=l=>`Layer ${l} (${OSI_LAYERS[7-l].slice(2)})`;
   function next(){
-    const type=wpick([["which",4],["belongs",3],["odd",2]]);
     if(bpTurn("osi")) return bpAsk(area,"osi",S,next);
     const it=pick(items); last=it.id;
+    const type=curType=formPick("osi",it.id,[["which",4],["belongs",3],["odd",2]]);
+    const st=strengthTag(formCount("osi",it.id),QCRED,"Two correct answers in different question types finish this item.");
     if(type==="which"){
-      return choiceQ(area,{meta:domTag(1)+`<span class="tag">Which layer</span>`,prompt:`Which OSI layer?<span class="big" style="font-family:var(--font-display)">${esc(it.t)}</span>`,options:OSI_LAYERS,answer:7-it.l,why:OSI_LAYERS.map((L,i)=>i===7-it.l?"":`${OSI_ROLE[7-i]} ${esc(it.t)} is not handled here.`),shuffle:false,grid:true,labels:["7","6","5","4","3","2","1"],explain:esc(it.x),onResult:ok=>grade(it,ok),onNext:next});
+      return choiceQ(area,{meta:domTag(1)+`<span class="tag">Which layer</span>`+st,prompt:`Which OSI layer?<span class="big" style="font-family:var(--font-display)">${esc(it.t)}</span>`,options:OSI_LAYERS,answer:7-it.l,why:OSI_LAYERS.map((L,i)=>i===7-it.l?"":`${OSI_ROLE[7-i]} ${esc(it.t)} is not handled here.`),shuffle:false,grid:true,labels:["7","6","5","4","3","2","1"],explain:esc(it.x),onResult:ok=>grade(it,ok),onNext:next});
     }
     if(type==="belongs"){
       const d=others(it.l,3,[it.id]);
-      return choiceQ(area,{meta:domTag(1)+`<span class="tag">Pick the item</span>`,prompt:`Which of these belongs at <b>${lname(it.l)}</b>?`,options:[it.t,...d.map(x=>x.t)],answer:0,why:["",...d.map(x=>`${esc(x.t)} is ${lname(x.l)}, not ${lname(it.l)}. ${esc(x.x)}`)],
+      return choiceQ(area,{meta:domTag(1)+`<span class="tag">Pick the item</span>`+st,prompt:`Which of these belongs at <b>${lname(it.l)}</b>?`,options:[it.t,...d.map(x=>x.t)],answer:0,why:["",...d.map(x=>`${esc(x.t)} is ${lname(x.l)}, not ${lname(it.l)}. ${esc(x.x)}`)],
         explain:`${esc(it.x)}`,onResult:ok=>grade(it,ok),onNext:next});
     }
     /* odd one out: three items from one layer, one from another layer; the outlier is the graded item */
     const same=shuffle(items.filter(x=>x.l!==it.l && Math.abs(x.l-it.l)<=2)); const home=same.length?same[0].l:(it.l>1?it.l-1:it.l+1);
     const three=shuffle(items.filter(x=>x.l===home)).slice(0,3);
-    return choiceQ(area,{meta:domTag(1)+`<span class="tag">Odd one out</span>`,prompt:`Three of these belong at <b>${lname(home)}</b>. Which one does <b>not</b>?`,options:[it.t,...three.map(x=>x.t)],answer:0,why:["",...three.map(x=>`${esc(x.t)} is ${lname(home)}, so it belongs with the group. ${esc(x.x)}`)],
+    return choiceQ(area,{meta:domTag(1)+`<span class="tag">Odd one out</span>`+st,prompt:`Three of these belong at <b>${lname(home)}</b>. Which one does <b>not</b>?`,options:[it.t,...three.map(x=>x.t)],answer:0,why:["",...three.map(x=>`${esc(x.t)} is ${lname(home)}, so it belongs with the group. ${esc(x.x)}`)],
       explain:`<b>${esc(it.t)}</b> is ${lname(it.l)}. ${esc(it.x)}`,onResult:ok=>grade(it,ok),onNext:next});
   }
   strip(); next();
@@ -1750,11 +1842,11 @@ const LADDER_Q_STEP={l1:1,l2:3,l3:5,l4:2,l5:6,l6:4,l7:0,l8:1,l9:0};
 function ladderState(){
   P.ladM=P.ladM||{}; const old=P.items.ladder||{};
   return STEPS.map((_,k)=>{ const keys=Object.assign({},P.ladM[k]||{}); Object.keys(LADDER_Q_STEP).forEach(id=>{ if(LADDER_Q_STEP[id]===k&&old[id]===true) keys["l:"+id]=1; });
-    const c=Object.keys(keys).length; return {k,c,mastered:c>=LADDER_NEED}; });
+    const d=!!(P.ladD&&P.ladD[k]); const c=d?Math.max(Object.keys(keys).length,LADDER_NEED):Object.keys(keys).length; return {k,c,mastered:d||c>=LADDER_NEED}; });
 }
 function viewLadder(){
   const m=M("ladder");
-  const head=()=>modHead(m)+`<p class="note" style="margin:-8px 0 14px;max-width:75ch">Every question is about the 7 steps and their order. A step is mastered once you have answered ${LADDER_NEED} different questions about it correctly. Credit stays until Reset or Prestige.</p>`;
+  const head=()=>modHead(m)+`<p class="note" style="margin:-8px 0 14px;max-width:75ch">Every question is about the 7 steps and their order. A step is mastered once you have answered ${LADDER_NEED} different questions about it correctly. A miss takes one credit back until the step is mastered.</p>`;
   const strip=()=>`<div class="osi-strip" style="margin-bottom:14px">${ladderState().map(x=>`<div class="osi-chip ${x.mastered?"on":""}" title="Step ${x.k+1}: ${esc(STEPS[x.k])}. ${Math.min(x.c,LADDER_NEED)} of ${LADDER_NEED} questions."><b>${x.k+1}</b><span>${["Identify","Theory","Test","Plan","Implement","Verify","Document"][x.k]}</span><small>${x.mastered?"Mastered":Math.min(x.c,LADDER_NEED)+"/"+LADDER_NEED}</small></div>`).join("")}</div>`;
   function menu(){
     curKeys=null;
@@ -1811,7 +1903,7 @@ function viewLadder(){
       const q=build(); const c=Math.min(ladderState()[q.k].c,LADDER_NEED);
       const meta=`<span class="tag dom" style="--c:${DOMC[5]}">${DOM[5]}</span><span class="tag" title="Different questions answered correctly for this step.">Step ${q.k+1} strength <span class="strength">${"●".repeat(c)}${"○".repeat(LADDER_NEED-c)}</span></span>${c>=LADDER_NEED?`<span class="tag" style="color:var(--green);border-color:var(--green)">Mastered</span>`:""}`;
       choiceQ(area,{...q.cfg,why:q.cfg.why||ladderWhy(q.cfg),meta,nextLabel:S.t+1>=N?"Finish":"Next",onResult:ok=>{ S.t++; if(ok) S.r++; else if(!S.missed.includes(q.k)) S.missed.push(q.k); scoreUpd(S.r,S.t);
-        if(ok&&mode==="student"){ P.ladM=P.ladM||{}; (P.ladM[q.k]=P.ladM[q.k]||{})[q.key]=1; save(); }
+        if(mode==="student"){ P.ladM=P.ladM||{}; const bx=(P.ladM[q.k]=P.ladM[q.k]||{}); if(ok){ bx[q.key]=1; if(ladderState()[q.k].c>=LADDER_NEED) (P.ladD=P.ladD||{})[q.k]=1; } else if(!ladderState()[q.k].mastered) credDrop(bx,q.key); save(); }
         $("#ladstrip").innerHTML=strip(); },onNext:next});
     }
     function finish(){
@@ -1828,7 +1920,7 @@ function viewLadder(){
   menu();
 }
 
-const QUAL_NEED=4;
+const QUAL_NEED=6;
 const QUAL_GROUPS=[
  {q:"FIRST",short:"First",rule:"Pick the quickest, least disruptive check that could explain the symptom. Physical and obvious things come before replacements, rebuilds, and escalation.",concept:["The quickest, least disruptive check that could explain the symptom","The most thorough long-term fix","Replacing the most likely failed part","Escalating to a senior engineer"],cwhy:["A long-term fix may be right eventually, but FIRST asks what to do before anything else.", "Replacing parts is slower and more disruptive. Rule out simple causes first.", "Escalating before doing the basic checks yourself skips the first step."]},
  {q:"NEXT",short:"Next",rule:"Work out which step the scenario has already finished, then choose the step that comes right after it. Most NEXT questions follow the 7-step troubleshooting methodology.",concept:["Which step the scenario already finished, so you can choose the step that follows","Which fix is cheapest","Which OSI layer the problem is on","Who the ticket should be escalated to"],cwhy:["Cost does not decide the order. The step that follows the finished one does.", "The OSI layer can help find the cause, but NEXT is about where you are in the process.", "Escalation is one possible step, not the rule for every NEXT question."]},
@@ -1840,7 +1932,7 @@ const QUAL_GROUPS=[
 function qualState(){
   P.qualM=P.qualM||{}; const old=P.items.qualifier||{};
   return QUAL_GROUPS.map((g,k)=>{ const keys=Object.assign({},P.qualM[k]||{}); QUAL.forEach(it=>{ if(it.qual===g.q&&old[it.id]===true) keys["q:"+it.id]=1; });
-    const c=Object.keys(keys).length; return {k,c,mastered:c>=QUAL_NEED}; });
+    const c=Object.keys(keys).length+((gf().qualB||{})[k]||0); return {k,c,mastered:!!(gf().qual||{})[k]||c>=QUAL_NEED}; });
 }
 function viewQual(){
   const m=M("qualifier");
@@ -1941,7 +2033,7 @@ const TOOL_NEED=3;
 const TOOL_LIST=TOOLQ.map(q=>q.a);
 function toolState(){
   P.toolM=P.toolM||{}; const old=P.items.tools||{};
-  return TOOLQ.map(q=>{ const keys=Object.assign({},P.toolM[q.a]||{}); if(old[q.id]===true) keys.sc=1; const c=Object.keys(keys).length; return {name:q.a,c,mastered:c>=TOOL_NEED,cli:!!TOOL_INFO[q.a].cli}; });
+  return TOOLQ.map(q=>{ const keys=Object.assign({},P.toolM[q.a]||{}); if(old[q.id]===true) keys.sc=1; const d=!!(P.toolD&&P.toolD[q.a]); const c=d?Math.max(Object.keys(keys).length,TOOL_NEED):Object.keys(keys).length; return {name:q.a,c,mastered:d||c>=TOOL_NEED,cli:!!TOOL_INFO[q.a].cli}; });
 }
 function toolPic(k){
   if(k==="tap") return `<svg class="mpic" viewBox="0 0 120 80" aria-hidden="true"><rect x="1" y="1" width="118" height="78" rx="10" fill="#EEF2F6" stroke="#C9D2DC"/><rect x="18" y="22" width="84" height="36" rx="4" fill="#3B4652" stroke="#1D242C"/>${[30,52,74].map((x,i)=>`<rect x="${x}" y="32" width="16" height="13" rx="1" fill="#111"/><rect x="${x+3}" y="35" width="10" height="3" fill="#C9A227"/><text x="${x+8}" y="54" text-anchor="middle" font-size="6" font-family="sans-serif" fill="#C9D2DC">${["A","B","MON"][i]}</text>`).join("")}<circle cx="96" cy="28" r="2" fill="#3FBF6F"/><rect x="0" y="36" width="18" height="6" fill="#2F6FB0"/><rect x="102" y="36" width="18" height="6" fill="#2F6FB0"/></svg>`;
@@ -1953,7 +2045,7 @@ function viewTools(){
   const m=M("tools");
   const MODES={mix:{name:"Tools and commands",desc:"Everything on the official list: hardware tools, software tools, and command-line tools."},cli:{name:"CLI only",desc:"Host commands like ping and dig, plus the device show commands."},tools:{name:"Tools only",desc:"Hardware tools plus the protocol analyzer, speed tester, and LLDP/CDP."}};
   const inMode=(mode,name)=>mode==="mix"||(mode==="cli")===!!TOOL_INFO[name].cli;
-  const head=()=>modHead(m)+`<p class="note" style="margin:-8px 0 14px;max-width:75ch">Each tool or command is mastered once you have answered ${TOOL_NEED} different questions about it correctly: scenarios, what it does, its output, or its picture. Credit stays until Reset or Prestige.</p>`;
+  const head=()=>modHead(m)+`<p class="note" style="margin:-8px 0 14px;max-width:75ch">Each tool or command is mastered once you have answered ${TOOL_NEED} different questions about it correctly: scenarios, what it does, its output, or its picture. A miss takes one credit back until it is mastered.</p>`;
   const grid=(mode)=>`<div class="sn-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-bottom:14px">${toolState().filter(x=>inMode(mode,x.name)).map(x=>`<div class="sn-chip ${x.mastered?"on":""}" title="${esc(x.name)}: ${Math.min(x.c,TOOL_NEED)} of ${TOOL_NEED}"><b style="font-size:.8rem">${esc(x.name)}</b><small>${x.mastered?"✓":Math.min(x.c,TOOL_NEED)+"/"+TOOL_NEED}</small></div>`).join("")}</div>`;
   function menu(){
     curKeys=null;
@@ -1991,7 +2083,7 @@ function viewTools(){
       const b=build(mode); const c=Math.min(toolState().find(x=>x.name===b.q.a).c,TOOL_NEED);
       const meta=domTag(5)+`<span class="tag">${catName[b.q.c]}</span><span class="tag" title="Different questions answered correctly about this one.">Strength <span class="strength">${"●".repeat(c)}${"○".repeat(TOOL_NEED-c)}</span></span>${c>=TOOL_NEED?`<span class="tag" style="color:var(--green);border-color:var(--green)">Mastered</span>`:""}`;
       choiceQ(area,{...b.cfg,why:b.cfg.why||toolWhy(b.cfg),meta,nextLabel:S.t+1>=N?"Finish":"Next",onResult:ok=>{ S.t++; if(ok) S.r++; else if(!S.missed.includes(b.q.a)) S.missed.push(b.q.a); scoreUpd(S.r,S.t);
-        if(ok&&mode!=="instructor"){ P.toolM=P.toolM||{}; (P.toolM[b.q.a]=P.toolM[b.q.a]||{})[b.kind]=1; save(); } },onNext:next});
+        if(mode==="student"){ P.toolM=P.toolM||{}; const bx=(P.toolM[b.q.a]=P.toolM[b.q.a]||{}), st=()=>toolState().find(x=>x.name===b.q.a); if(ok){ bx[b.kind]=1; if(st().c>=TOOL_NEED) (P.toolD=P.toolD||{})[b.q.a]=1; } else if(!st().mastered) credDrop(bx,b.kind); save(); } },onNext:next});
     }
     function finish(){
       curKeys=null;
@@ -2011,8 +2103,8 @@ function viewTools(){
 /* A topic is mastered once every item in it has been answered correctly; it then stays mastered until Reset or Prestige. */
 const MEDIA_SHORT={"Copper cabling":"Copper","Fiber":"Fiber","Connectors":"Connectors","Transceivers":"Transceivers","Wireless bands & channels":"Wi-Fi bands","Wireless security & design":"Wi-Fi design","Installation & environment":"Installation"};
 function mediaGroupState(){
-  const it=P.items.media||{}; P.mediaG=P.mediaG||{};
-  return MEDIA_GROUPS.map(g=>{ const rows=MEDIA.filter(x=>x.g===g); const c=rows.filter(x=>it[x.id]===true).length; if(c===rows.length) P.mediaG[g]=true; return {g,n:rows.length,c,mastered:!!P.mediaG[g]}; });
+  P.mediaG=P.mediaG||{};
+  return MEDIA_GROUPS.map(g=>{ const rows=MEDIA.filter(x=>x.g===g); const c=rows.filter(x=>formDone("med",x.id)).length; if(c===rows.length) P.mediaG[g]=true; return {g,n:rows.length,c,p:P.mediaG[g]?1:rows.reduce((a,x)=>a+formCount("med",x.id),0)/(QCRED*rows.length),mastered:!!P.mediaG[g]}; });
 }
 
 /* ---- Module: Security Drill (Domain 4.0: objectives 4.1, 4.2, 4.3) ----
@@ -2130,7 +2222,7 @@ function tqLeak(prompt,answer,others){
 /*TQ2-END*/
 function viewSecurity(){
   const m=M("security");
-  const head=()=>modHead(m)+`<p class="note" style="margin:-8px 0 14px;max-width:75ch">Every term on the N10-009 security objectives, asked several ways. A term is mastered once you answer ${SEC_NEED} different kinds of question about it correctly. A miss clears that term's progress until it is mastered. Mastery stays until Reset or Prestige.</p>`;
+  const head=()=>modHead(m)+`<p class="note" style="margin:-8px 0 14px;max-width:75ch">Every term on the N10-009 security objectives, asked several ways. A term is mastered once you answer ${SEC_NEED} different kinds of question about it correctly. A miss takes one credit back until the term is mastered. Mastery stays until Reset or Prestige.</p>`;
   const strip=()=>`<div class="osi-strip words" style="margin-bottom:14px">${secGroupState().map(x=>`<div class="osi-chip ${x.mastered?"on":""}" title="${esc(x.name)}: ${x.c} of ${x.n} terms mastered."><b>${esc(x.short)}</b><span>${esc(x.name)}</span><small>${x.mastered?"Mastered":x.c+"/"+x.n}</small></div>`).join("")}</div>`;
   function menu(){
     curKeys=null;
@@ -2187,7 +2279,7 @@ function viewSecurity(){
       choiceQ(area,{...q.cfg,meta,nextLabel:S.t+1>=N?"Finish":"Next",onResult:ok=>{ S.t++; if(ok) S.r++; else if(!S.missed.includes(q.it.id)) S.missed.push(q.it.id); scoreUpd(S.r,S.t);
         if(mode==="student"){ P.secM=P.secM||{}; const was=secMastered(q.it.id);
           if(ok){ (P.secM[q.it.id]=P.secM[q.it.id]||{})[q.kind]=1; if(secMastered(q.it.id)){ P.secDone=P.secDone||{}; P.secDone[q.it.id]=true; } }
-          else if(!was) delete P.secM[q.it.id];
+          else if(!was) credDrop(P.secM[q.it.id],q.kind);
           save(); }
         $("#secstrip").innerHTML=strip(); },onNext:next});
     }
@@ -2208,20 +2300,20 @@ function viewSecurity(){
 function viewMedia(){
   const m=M("media");
   const S={r:0,t:0}; let last=null;
-  app.innerHTML=modHead(m)+`<p class="note" style="margin-top:-8px">Questions switch between scenarios, pictures of connectors and tools, and odd-one-out. A topic is mastered when every item in it has been answered correctly.</p><div class="sn-grid" id="mstrip" style="margin-bottom:14px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))"></div><div id="area"></div>`;
+  app.innerHTML=modHead(m)+`<p class="note" style="margin-top:-8px">Questions switch between scenarios, pictures of connectors and tools, and odd-one-out. A topic is mastered when every item in it has been answered correctly in two different question types. A miss takes one credit back until the item is done.</p><div class="sn-grid" id="mstrip" style="margin-bottom:14px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))"></div><div id="area"></div>`;
   const area=$("#area");
   function strip(){ $("#mstrip").innerHTML=mediaGroupState().map(x=>`<div class="sn-chip ${x.mastered?"on":""}" title="${esc(x.g)}: ${x.mastered?"mastered":x.c+" of "+x.n+" correct"}" style="min-width:0"><b style="font-family:var(--font-body);font-size:.8rem">${esc(MEDIA_SHORT[x.g])}</b><small>${x.mastered?"✓":x.c+"/"+x.n}</small></div>`).join(""); }
-  function weight(x){ const G=P.mediaG||{}; const ok=(P.items.media||{})[x.id]===true; return x.id===last?0:(G[x.g]?1:ok?2:5)*(x.pic?1.6:1); }
+  function weight(x){ const G=P.mediaG||{}; const ok=formDone("med",x.id); return x.id===last?0:(G[x.g]?.5:ok?1:8)*(x.pic?1.6:1); }
   function pickItem(){ const w=MEDIA.map(weight); let t=w.reduce((a,b)=>a+b,0), r=Math.random()*t; for(let i=0;i<MEDIA.length;i++){ r-=w[i]; if(r<=0) return MEDIA[i]; } return MEDIA[0]; }
-  function grade(it,ok){ S.t++; if(ok) S.r++; scoreUpd(S.r,S.t); rec("media",it.id,ok); const b=JSON.stringify(P.mediaG||{}); strip(); if(JSON.stringify(P.mediaG||{})!==b) save(); }
+  function grade(it,ok){ S.t++; if(ok) S.r++; scoreUpd(S.r,S.t); rec("media",it.id,ok); formCredit("med",it.id,curType,ok); const b=JSON.stringify(P.mediaG||{}); strip(); if(JSON.stringify(P.mediaG||{})!==b) save(); }
   const picPool=it=>{ const same=shuffle(MEDIA.filter(x=>x.pic&&x.id!==it.id&&x.g===it.g)); const other=shuffle(MEDIA.filter(x=>x.pic&&x.id!==it.id&&x.g!==it.g)); return same.concat(other).slice(0,3); };
-  const tag=t=>`<span class="tag dom" style="--c:${DOMC[it0.d]}">${DOM[it0.d]}</span><span class="tag">${esc(it0.g)}</span><span class="tag">${t}</span>`;
-  let it0=null;
+  const tag=t=>`<span class="tag dom" style="--c:${DOMC[it0.d]}">${DOM[it0.d]}</span><span class="tag">${esc(it0.g)}</span><span class="tag">${t}</span>`+strengthTag(formCount("med",it0.id),QCRED,"Two correct answers in different question types finish this item.");
+  let it0=null, curType="scenario";
   function next(){
     const it=pickItem(); last=it.id; it0=it;
     if(bpTurn("media")) return bpAsk(area,"media",S,next);
     const types=it.pic?[["scenario",2],["odd",1],["name",4],["pick",4]]:[["scenario",4],["odd",2]];
-    const type=wpick(types);
+    const type=curType=formPick("med",it.id,types);
     const base={onResult:ok=>grade(it,ok),onNext:next};
     if(type==="name"){
       const d=picPool(it);
@@ -2282,7 +2374,7 @@ function acroFakes(it,n){
 }
 function viewAcro(){
   const m=M("acro");
-  const head=()=>modHead(m)+`<p class="note" style="margin:-8px 0 14px;max-width:75ch">Question types change at random: what an acronym stands for, which acronym matches a meaning, which acronym matches a description, and what an acronym does. Each correct answer in a row adds a strength dot. Reach strength 4 to master an acronym. A mastered acronym stays mastered even if you miss it later; only Reset or Prestige clears it.</p>`;
+  const head=()=>modHead(m)+`<p class="note" style="margin:-8px 0 14px;max-width:75ch">Question types change at random: what an acronym stands for, which acronym matches a meaning, which acronym matches a description, and what an acronym does. Each correct answer adds a strength dot, and a miss takes one away. Reach strength 4 to master an acronym. A mastered acronym stays mastered even if you miss it later; only Reset or Prestige clears it.</p>`;
   let last=null;
   function menu(){
     curKeys=null;
@@ -2324,7 +2416,7 @@ function viewAcro(){
     const area=$("#area");
     $("#acroquit").addEventListener("click",()=>{ S.quit=true; finish(); });
     function grade(it,ok){ S.t++; if(ok) S.r++; else if(!S.missed.includes(it)) S.missed.push(it); scoreUpd(S.r,S.t);
-      P.acro[it.id]=ok?Math.min(4,(P.acro[it.id]||0)+1):0; if(P.acro[it.id]>=4){ P.acroM=P.acroM||{}; P.acroM[it.id]=true; } save(); }
+      P.acro[it.id]=ok?Math.min(4,(P.acro[it.id]||0)+1):Math.max(0,(P.acro[it.id]||0)-1); if(P.acro[it.id]>=4){ P.acroM=P.acroM||{}; P.acroM[it.id]=true; } save(); }
     function next(){
       if(S.t>=N) return finish();
       $("#acroprog").textContent=`Question ${S.t+1} of ${N}`;
@@ -2333,7 +2425,7 @@ function viewAcro(){
       const tqSelf=new RegExp("(^|[^A-Za-z0-9])"+String(it.a).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^A-Za-z0-9+]|$)").test(it.d); if(type==="does"&&tqSelf) type="what";
       const typed=(type==="which"||type==="does") && Math.random()<0.4;
       const labels={stands:"Spell it out",which:"Name the acronym",does:"Match the description",what:"What it is"};
-      const meta=domTag(it.dom)+`<span class="tag">${esc(it.g)}</span><span class="tag">${labels[type]}</span><span class="tag" title="One dot per correct answer in a row. Strength 4 masters the acronym. A miss resets the dots, but a mastered acronym stays mastered.">Strength <span class="strength">${"●".repeat(box)}${"○".repeat(4-box)}</span></span>${acroIsMastered(it.id)?`<span class="tag" style="color:var(--green);border-color:var(--green)">Mastered</span>`:""}`;
+      const meta=domTag(it.dom)+`<span class="tag">${esc(it.g)}</span><span class="tag">${labels[type]}</span><span class="tag" title="One dot per correct answer. Strength 4 masters the acronym. A miss takes one dot away, but a mastered acronym stays mastered.">Strength <span class="strength">${"●".repeat(box)}${"○".repeat(4-box)}</span></span>${acroIsMastered(it.id)?`<span class="tag" style="color:var(--green);border-color:var(--green)">Mastered</span>`:""}`;
       const cfgBase={meta,explain:explain(it),onResult:ok=>grade(it,ok),onNext:next,nextLabel:S.t+1>=N?"Finish":"Next"};
       if(type==="stands"){
         const fakes=acroFakes(it,3);
@@ -4239,13 +4331,30 @@ const bpDom=sk=>+BP_SKILLS[sk][0].split(".")[0];
 const BP_DOMS=[...new Set(Object.keys(BP_SKILLS).map(bpDom))].sort((a,b)=>a-b);
 const bpDomName=d=>(typeof DOM_LONG!=="undefined"?DOM_LONG:DOM)[d];
 const bpQs=()=>BANK.filter(q=>q.sk);
-function bpDone(){ return P.bp||(P.bp={}); }
+/* Module credit (Concepts, Routing & Switching, Network Operations): two correct answers, the second at least GAP other
+   questions after the last attempt. Drill credit: one correct answer in the drill or mixed into another module, and not
+   within GAP questions of a miss. The two are kept apart, so work in a module is not counted twice. */
+function bpC(id){ return (gf().bp||{})[id]?QCRED:Math.min((P.bpC||{})[id]||0,QCRED); }
+function bpDr(id){ return !!((gf().bp||{})[id] || (P.bpD||{})[id]); }
+function bpScore(q,ok,ctx){
+  if(mode!=="student") return "";
+  const T=ctx==="mod"?"bpT":"bpDT"; P[T]=P[T]||{}; const last=P[T][q.id], fresh=last===undefined||(P.seq||0)-last>GAP; let note="";
+  if(ctx==="mod"){ P.bpC=P.bpC||{}; const c=bpC(q.id);
+    if(c<QCRED){
+      if(ok&&fresh){ P.bpC[q.id]=c+1; note=c+1>=QCRED?"Mastered: answered right twice.":"1 of 2. Answer it right again after at least "+GAP+" other questions to master it."; }
+      else if(ok) note="Right, but too soon after your last attempt to count. It can count again after "+GAP+" other questions.";
+      else if(P.bpC[q.id]){ P.bpC[q.id]--; note="One credit for this question has been taken back."; } } }
+  else { P.bpD=P.bpD||{};
+    if(!bpDr(q.id)&&ok){ if(fresh) P.bpD[q.id]=1; else note="Right, but too soon after your last attempt to count. It can count again after "+GAP+" other questions."; } }
+  P[T][q.id]=P.seq||0; save(); return note;
+}
+function bpNote(area,note){ const f=note&&area&&area.querySelector(".fb"); if(f) f.insertAdjacentHTML("beforeend",`<p class="note" style="margin:.5em 0 0">${esc(note)}</p>`); }
 function viewDrill(){
-  const m=M("drill"), all=bpQs(), done=bpDone();
-  const skillRow=([id,s])=>{ const qs=all.filter(q=>q.sk===id), n=qs.filter(q=>done[q.id]).length;
+  const m=M("drill"), all=bpQs();
+  const skillRow=([id,s])=>{ const qs=all.filter(q=>q.sk===id), n=qs.filter(q=>bpDr(q.id)).length;
     return `<button class="lr-case${n===qs.length?" solved":""}" type="button" data-sk="${id}"><span class="tag">${esc(s[0])} · ${esc(s[2])}</span><b>${esc(s[1])}</b><small>${qs.length} question${qs.length>1?"s":""} · ${n} right${[...new Set(qs.map(q=>q.st))].map(t=>" · "+BP_STYLE[t]).join("")}</small></button>`; };
-  const n=all.filter(q=>done[q.id]).length;
-  app.innerHTML=modHead(m)+`<p style="max-width:72ch;margin:0 0 12px">Each skill is something the exam asks you to <b>demonstrate</b>. These questions also turn up mixed into each objective module. Questions come in four styles: <b>Direct</b>, <b>Scenario</b>, <b>Exhibit</b> (a log, table, or command output), and <b>Best fit</b> (plain-English and deliberately round, like the real exam: several answers fit part of it, and one fits best). ${n} of ${all.length} answered right so far.</p>
+  const n=all.filter(q=>bpDr(q.id)).length;
+  app.innerHTML=modHead(m)+`<p style="max-width:72ch;margin:0 0 12px">Each skill is something the exam asks you to <b>demonstrate</b>. These questions also turn up mixed into each objective module. Questions come in four styles: <b>Direct</b>, <b>Scenario</b>, <b>Exhibit</b> (a log, table, or command output), and <b>Best fit</b> (plain-English and deliberately round, like the real exam: several answers fit part of it, and one fits best). A question counts when you answer it right here or when it turns up in another module; after a miss it can count again once you have answered ${GAP} other questions. ${n} of ${all.length} answered right so far.</p>
    <div class="q-actions" style="margin:0 0 6px"><button class="btn" id="dr-heavy" type="button">Practice all Heavy skills</button><button class="btn ghost" id="dr-round" type="button">Best-fit questions only</button><button class="btn ghost" id="dr-miss" type="button">Ones I haven't got right yet</button></div>
    ${BP_DOMS.map(d=>{ const sk=Object.entries(BP_SKILLS).filter(([id])=>bpDom(id)===d); return `<h3 class="pbq-sec" style="margin-top:22px">${esc(bpDomName(d))} <button class="chipbtn" type="button" data-dom="${d}">Practice this domain</button></h3><div class="lr-list">${sk.map(skillRow).join("")}</div>`; }).join("")}`;
   const go=(qs,title)=>{ if(qs.length) runDrill(shuffle(qs.slice()),title); };
@@ -4253,10 +4362,10 @@ function viewDrill(){
   app.querySelectorAll("[data-dom]").forEach(b=>b.addEventListener("click",()=>go(all.filter(q=>q.d===+b.dataset.dom),bpDomName(+b.dataset.dom))));
   $("#dr-heavy").addEventListener("click",()=>go(all.filter(q=>BP_SKILLS[q.sk][2]==="Heavy"),"All Heavy skills"));
   $("#dr-round").addEventListener("click",()=>go(all.filter(q=>q.st==="round"),"Best-fit questions"));
-  $("#dr-miss").addEventListener("click",()=>go(all.filter(q=>!done[q.id]),"Not yet right"));
+  $("#dr-miss").addEventListener("click",()=>go(all.filter(q=>!bpDr(q.id)),"Not yet right"));
 }
 function runDrill(qs,title){
-  let k=0, score=0; const done=bpDone();
+  let k=0, score=0;
   app.innerHTML=modHead(M("drill"))+`<div class="examtop"><button class="chipbtn" id="drback" type="button">← All skills</button><span>${esc(title)} · ${qs.length} question${qs.length>1?"s":""}</span></div><div id="drq"></div>`;
   $("#drback").addEventListener("click",viewDrill);
   const ask=()=>{
@@ -4264,7 +4373,7 @@ function runDrill(qs,title){
     const q=qs[k], s=BP_SKILLS[q.sk];
     choiceQ($("#drq"),{meta:`${domTag(q.d)}<span class="tag">${esc(BP_STYLE[q.st])}</span><span class="tag">${esc(s[0])} ${esc(s[1])}</span><span class="tag">${k+1} of ${qs.length}</span>`,
       prompt:esc(q.q)+logBlock(q.h),options:q.o,answer:q.a,why:q.w.map(esc),explain:esc(q.x),
-      nextLabel:k+1<qs.length?"Next":"Finish",onResult:ok=>{ if(ok){ score++; if(mode==="student"){ done[q.id]=1; save(); } } },onNext:()=>{ k++; ask(); const el=$("#drq"); if(el&&el.getBoundingClientRect().top<0) el.scrollIntoView({block:"start"}); }});
+      nextLabel:k+1<qs.length?"Next":"Finish",onResult:ok=>{ if(ok) score++; bpNote($("#drq"),bpScore(q,ok,"drill")); },onNext:()=>{ k++; ask(); const el=$("#drq"); if(el&&el.getBoundingClientRect().top<0) el.scrollIntoView({block:"start"}); }});
   };
   const finish=()=>{
     $("#drq").innerHTML=`<div class="card"><div class="fb"><div class="v ${score/qs.length>=0.8?"ok":"bad"}">${score} of ${qs.length} right on the first try (${Math.round(score/qs.length*100)}%).</div></div><div class="q-actions"><button class="btn" id="dragain" type="button">Again, reshuffled</button><button class="btn ghost" id="drall" type="button">All skills</button></div></div>`;
@@ -4279,26 +4388,26 @@ const BP_MOD={"n1":"osi","n4":"ports","n7":"subnet","n2":"concepts","n3":"concep
 const bpMixN={}; let bpLast=null;
 function bpModQs(mod){ return BANK.filter(q=>q.sk&&BP_MOD[q.sk]===mod); }
 function bpTurn(mod){ if(!bpModQs(mod).length) return false; bpMixN[mod]=(bpMixN[mod]||0)+1; return bpMixN[mod]%4===0; }
-function bpPick(mod){ const all=bpModQs(mod), pool=all.length>1?all.filter(q=>q.id!==bpLast):all, done=bpDone(), open=pool.filter(q=>!done[q.id]); return pick(open.length&&Math.random()<0.8?open:pool); }
+function bpPick(mod){ const all=bpModQs(mod), pool=all.length>1?all.filter(q=>q.id!==bpLast):all, open=pool.filter(q=>!bpDr(q.id)); return pick(open.length&&Math.random()<0.8?open:pool); }
 function bpQ(area,q,cfg){ const s=BP_SKILLS[q.sk];
   choiceQ(area,{meta:`${domTag(q.d)}<span class="tag bpx">Exam-style</span><span class="tag">${esc(BP_STYLE[q.st])}</span><span class="tag">${esc(s[0])} ${esc(s[1])}</span>${cfg.tag||""}`,
     prompt:esc(q.q)+logBlock(q.h),options:q.o,answer:q.a,why:q.w.map(esc),explain:esc(q.x),nextLabel:cfg.nextLabel||"Next",
-    onResult:ok=>{ if(ok&&mode==="student"){ bpDone()[q.id]=1; save(); } if(cfg.onResult) cfg.onResult(ok); },onNext:cfg.onNext}); }
+    onResult:ok=>{ bpNote(area,bpScore(q,ok,cfg.ctx||"drill")); if(cfg.onResult) cfg.onResult(ok); },onNext:cfg.onNext}); }
 function bpAsk(area,mod,S,onNext,prog,N){ const q=bpPick(mod); bpLast=q.id;
   if(prog&&N&&$(prog)) $(prog).textContent=`Question ${S.t+1} of ${N}`;
   bpQ(area,q,{nextLabel:N&&S.t+1>=N?"Finish":"Next",onResult:ok=>{ if(S){ S.t++; if(ok) S.r++; scoreUpd(S.r,S.t); } },onNext}); }
 /* A module built only from exam-style questions (Network+ objectives with no term engine). */
 function viewObj(mod){
-  const m=M(mod), all=bpModQs(mod), done=bpDone(), n=all.filter(q=>done[q.id]).length;
+  const m=M(mod), all=bpModQs(mod), n=all.filter(q=>bpC(q.id)>=QCRED).length;
   const sk=Object.entries(BP_SKILLS).filter(([id])=>BP_MOD[id]===mod);
-  app.innerHTML=modHead(m)+`<p style="max-width:72ch;margin:0 0 12px">Exam-style questions for these objectives: direct, scenario, exhibit (command output, tables, and logs), and best fit, where several answers fit part of the question and one fits best. Every answer is explained. ${n} of ${all.length} answered right so far.</p>
-   <div class="q-actions" style="margin:0 0 6px"><button class="btn" id="ob-all" type="button">All ${all.length} questions, shuffled</button><button class="btn ghost" id="ob-miss" type="button">Ones I haven't got right yet</button></div>
-   <h3 class="pbq-sec" style="margin-top:22px">Practice one skill</h3><div class="lr-list">${sk.map(([id,s])=>{ const qs=all.filter(q=>q.sk===id), c=qs.filter(q=>done[q.id]).length;
-     return `<button class="lr-case${c===qs.length?" solved":""}" type="button" data-sk="${id}"><span class="tag">${esc(s[0])} · ${esc(s[2])}</span><b>${esc(s[1])}</b><small>${qs.length} question${qs.length>1?"s":""} · ${c} right</small></button>`; }).join("")}</div>`;
+  app.innerHTML=modHead(m)+`<p style="max-width:72ch;margin:0 0 12px">Exam-style questions for these objectives: direct, scenario, exhibit (command output, tables, and logs), and best fit, where several answers fit part of the question and one fits best. Every answer is explained. A question is mastered when you answer it right twice, with at least ${GAP} other questions in between; a miss takes one credit back. ${n} of ${all.length} mastered so far.</p>
+   <div class="q-actions" style="margin:0 0 6px"><button class="btn" id="ob-all" type="button">All ${all.length} questions, shuffled</button><button class="btn ghost" id="ob-miss" type="button">Ones I haven't mastered yet</button></div>
+   <h3 class="pbq-sec" style="margin-top:22px">Practice one skill</h3><div class="lr-list">${sk.map(([id,s])=>{ const qs=all.filter(q=>q.sk===id), c=qs.filter(q=>bpC(q.id)>=QCRED).length;
+     return `<button class="lr-case${c===qs.length?" solved":""}" type="button" data-sk="${id}"><span class="tag">${esc(s[0])} · ${esc(s[2])}</span><b>${esc(s[1])}</b><small>${qs.length} question${qs.length>1?"s":""} · ${c} mastered</small></button>`; }).join("")}</div>`;
   const go=(qs,title)=>{ if(qs.length) runObj(mod,shuffle(qs.slice()),title); };
   app.querySelectorAll("[data-sk]").forEach(b=>b.addEventListener("click",()=>go(all.filter(q=>q.sk===b.dataset.sk),BP_SKILLS[b.dataset.sk][1])));
   $("#ob-all").addEventListener("click",()=>go(all,"All questions"));
-  $("#ob-miss").addEventListener("click",()=>{ const o=all.filter(q=>!done[q.id]); go(o.length?o:all,o.length?"Not yet right":"All questions"); });
+  $("#ob-miss").addEventListener("click",()=>{ const o=all.filter(q=>bpC(q.id)<QCRED); go(o.length?o:all,o.length?"Not yet mastered":"All questions"); });
 }
 function runObj(mod,qs,title){
   let k=0; const S={r:0,t:0};
@@ -4306,7 +4415,7 @@ function runObj(mod,qs,title){
   $("#obback").addEventListener("click",()=>viewObj(mod));
   const ask=()=>{ if(k>=qs.length) return finish();
     $("#obprog").textContent=`${title} · ${k+1} of ${qs.length}`;
-    bpQ($("#area"),qs[k],{nextLabel:k+1<qs.length?"Next":"Finish",onResult:ok=>{ S.t++; if(ok) S.r++; scoreUpd(S.r,S.t); },onNext:()=>{ k++; ask(); const el=$("#area"); if(el&&el.getBoundingClientRect().top<0) el.scrollIntoView({block:"start"}); }}); };
+    bpQ($("#area"),qs[k],{ctx:"mod",tag:strengthTag(bpC(qs[k].id),QCRED,"Answer it right twice, with other questions in between, to master it."),nextLabel:k+1<qs.length?"Next":"Finish",onResult:ok=>{ S.t++; if(ok) S.r++; scoreUpd(S.r,S.t); },onNext:()=>{ k++; ask(); const el=$("#area"); if(el&&el.getBoundingClientRect().top<0) el.scrollIntoView({block:"start"}); }}); };
   const finish=()=>{ $("#area").innerHTML=`<div class="card"><div class="fb"><div class="v ${S.r/qs.length>=0.8?"ok":"bad"}">${S.r} of ${qs.length} right on the first try (${Math.round(S.r/qs.length*100)}%).</div></div><div class="q-actions"><button class="btn" id="obagain" type="button">Again, reshuffled</button><button class="btn ghost" id="obmenu" type="button">${esc(M(mod).name)} menu</button></div></div>`;
     $("#obagain").addEventListener("click",()=>runObj(mod,shuffle(qs.slice()),title)); $("#obmenu").addEventListener("click",()=>viewObj(mod)); };
   ask();
@@ -4338,7 +4447,197 @@ function tagTint(root){
   new MutationObserver(()=>{ if(!q){ q=true; requestAnimationFrame(run); } }).observe(document.documentElement,{childList:true,subtree:true});
   if(document.readyState!=="loading") run(); else document.addEventListener("DOMContentLoaded",run); })();
 /*THEME-END*/
+
+/* ---- Hands-on labs: drag-and-drop engines shared with the other Provo apps, with Network+ content ---- */
+function labDone(mod,lab){ P.labs=P.labs||{}; const m=(P.labs[mod]=P.labs[mod]||{}); return (m[lab]=m[lab]||{}); }
+/* A lab solved on the first check counts as one question form for the items it covered, never the only one:
+   an OSI or Media item gains the form "lab", a port card gains one box (once), and a security term, tool, or
+   troubleshooting step gains "lab" as one of the kinds it needs. In Concepts, Subnetting, Routing & Switching, and
+   Network Operations the labs are LAB_SHARE of the module (see labBlend). */
+function labCredit(mod,ids){
+  if(mode!=="student") return;
+  const all=[].concat(...(ids||[]).map(x=>String(x).split(","))).filter(Boolean);
+  all.forEach(id=>{
+    if(mod==="osi") formCredit("osi",id,"lab",true);
+    else if(mod==="media") formCredit("med",id,"lab",true);
+    else if(mod==="ports"){ P.portLab=P.portLab||{}; if(!P.portLab[id]){ P.portLab[id]=1; P.ports[id]=Math.min(4,(P.ports[id]||0)+1); if(P.ports[id]>=4){ P.portsM=P.portsM||{}; P.portsM[id]=true; } } }
+    else if(mod==="security"){ P.secM=P.secM||{}; (P.secM[id]=P.secM[id]||{}).lab=1; if(secMastered(id)){ P.secDone=P.secDone||{}; P.secDone[id]=true; } }
+    else if(mod==="tools"){ P.toolM=P.toolM||{}; (P.toolM[id]=P.toolM[id]||{}).lab=1; const t=toolState().find(x=>x.name===id); if(t&&t.c>=TOOL_NEED) (P.toolD=P.toolD||{})[id]=1; }
+    else if(mod==="ladder"){ P.ladM=P.ladM||{}; STEPS.forEach((_,k)=>{ (P.ladM[k]=P.ladM[k]||{}).lab=1; }); ladderState().forEach(x=>{ if(x.c>=LADDER_NEED) (P.ladD=P.ladD||{})[x.k]=1; }); }
+  });
+  save();
+}
+const LAB_REQ=["concepts","subnet","routing","netops"];
+function labRounds(mod,k){ return Math.min((((P.labs||{})[mod]||{})[k]||{}).rounds||0,LAB_ROUNDS); }
+function labFrac(mod){ const ids=LAB_MODS[mod]||[]; return ids.length?ids.reduce((a,k)=>a+labRounds(mod,k),0)/(LAB_ROUNDS*ids.length):0; }
+/* q is the module's score from its questions. Profiles that existed before labs did keep that score and treat labs as a bonus. */
+function labBlend(mod,q){ const b=(1-LAB_SHARE)*q+LAB_SHARE*labFrac(mod); return gf().pre?Math.max(q,b):b; }
+function labCap(mod){ const ids=LAB_MODS[mod]||[]; return ` · ${ids.filter(k=>labRounds(mod,k)>=LAB_ROUNDS).length} of ${ids.length} labs done`; }
+const LABS={};
+const pinsLab=(o)=>({name:o.label,desc:o.desc,run:(mod,back)=>labPins(mod,back,Object.assign({pick:6,extras:2,again:"New round"},o))});
+const binsLab=(o)=>({name:o.label,desc:o.desc,run:(mod,back)=>labBins(mod,back,Object.assign({pick:9,again:"New round"},o))});
+const orderLab=(o)=>({name:o.label,desc:o.desc,run:(mod,back)=>labOrder(mod,back,o)});
+
+function ddWire(root,onDrop){
+  let sel=null, drag=null;
+  const clearSel=()=>{ root.querySelectorAll(".dd-tile.sel").forEach(x=>x.classList.remove("sel")); sel=null; root.classList.remove("dd-armed"); };
+  const choose=el=>{ const was=sel===el; clearSel(); if(!was){ sel=el; el.classList.add("sel"); root.classList.add("dd-armed"); } };
+  root.addEventListener("click",e=>{
+    const tile=e.target.closest(".dd-tile"); const tgt=e.target.closest(".dd-target");
+    if(drag&&drag.moved) return;
+    if(tile&&root.contains(tile)){ choose(tile); return; }
+    if(tgt&&sel){ const v=sel.dataset.v, el=sel; clearSel(); onDrop(tgt,v,el); return; }
+    if(tgt&&!sel&&tgt.dataset.clear!==undefined){ onDrop(tgt,null,null); }
+  });
+  root.addEventListener("pointerdown",e=>{
+    const tile=e.target.closest(".dd-tile"); if(!tile||e.button>0) return;
+    drag={tile,x:e.clientX,y:e.clientY,moved:false,ghost:null,id:e.pointerId};
+    try{ tile.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  root.addEventListener("pointermove",e=>{
+    if(!drag||e.pointerId!==drag.id) return;
+    if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6) return;
+    if(!drag.moved){ drag.moved=true; clearSel(); const g=drag.tile.cloneNode(true); g.classList.add("dd-ghost"); document.body.appendChild(g); drag.ghost=g; drag.tile.classList.add("dd-src"); }
+    drag.ghost.style.left=(e.clientX+8)+"px"; drag.ghost.style.top=(e.clientY+8)+"px";
+    root.querySelectorAll(".dd-target.over").forEach(x=>x.classList.remove("over"));
+    const under=document.elementFromPoint(e.clientX,e.clientY); const t=under&&under.closest(".dd-target"); if(t&&root.contains(t)) t.classList.add("over");
+  });
+  root.addEventListener("pointercancel",()=>{ if(drag&&drag.ghost){ drag.ghost.remove(); drag.tile.classList.remove("dd-src"); } drag=null; });
+  root.addEventListener("pointerup",e=>{
+    if(!drag||e.pointerId!==drag.id) return;
+    const d=drag; setTimeout(()=>{ if(drag===d) drag=null; },0);
+    if(!d.moved) return;
+    d.ghost.remove(); d.tile.classList.remove("dd-src"); root.querySelectorAll(".dd-target.over").forEach(x=>x.classList.remove("over"));
+    const under=document.elementFromPoint(e.clientX,e.clientY); const t=under&&under.closest(".dd-target");
+    if(t&&root.contains(t)) onDrop(t,d.tile.dataset.v,d.tile);
+  });
+}
+
+function labPins(mod,back,cfg){
+  const done=labDone(mod,cfg.key);
+  function render(){
+    const cats=shuffle(Object.keys(cfg.cats)); const cases=[];
+    cats.forEach(c=>{ if(cases.length<cfg.pick){ const pool=shuffle(cfg.cases.filter(x=>x.cat===c)); if(pool.length) cases.push(pool[0]); } });
+    const used=new Set(cases.map(c=>c.cat)); const tiles=shuffle([...used].concat(shuffle(Object.keys(cfg.cats).filter(c=>!used.has(c))).slice(0,cfg.extras)));
+    const fill={}; let checked=false, firstTry=true;
+    app.innerHTML=modHead(M(mod))+`<div class="examtop"><button class="chipbtn" id="labback" type="button">← ${esc(M(mod).name)} menu</button><span>${esc(cfg.label)}${done.rounds?` · ${done.rounds} perfect round${done.rounds>1?"s":""}`:""}</span></div>
+    <div class="card" id="pin"><h3 style="font-size:1.3rem;margin:0 0 4px">${esc(cfg.title)}</h3><p style="margin:0 0 12px">${esc(cfg.intro)}</p>
+      <div class="mp-map">${cases.map((c,k)=>`<div class="mp-zone">${cfg.caseHead?cfg.caseHead(c):""}<p>${esc(c.s)}</p><button type="button" class="dd-target kf-slot mp-slot" data-i="${k}" data-clear><small>${esc(cfg.slotLabel)}</small><span class="kf-fill">Drop here</span></button></div>`).join("")}</div>
+      <div class="kf-tray" style="margin-top:12px">${tiles.map(v=>`<button type="button" class="dd-tile srt-t" data-v="${v}">${esc(cfg.cats[v][0])}</button>`).join("")}</div>
+      <div class="q-actions" style="margin-top:12px"><button class="btn" id="pincheck">Check</button><button class="btn ghost" id="pinnext" hidden>${esc(cfg.again)}</button></div>
+      <div class="fb" id="pinfb" hidden></div></div>`;
+    const root=$("#pin");
+    const paint=()=>root.querySelectorAll(".mp-slot").forEach(el=>{ const v=fill[el.dataset.i]; el.classList.toggle("filled",!!v); el.classList.remove("ok","bad"); el.querySelector(".kf-fill").innerHTML=v?`<span class="srt-t" style="display:inline-block">${esc(cfg.cats[v][0])}</span>`:"Drop here"; });
+    ddWire(root,(tgt,v)=>{ if(checked) return; fill[tgt.dataset.i]=v; paint(); });
+    $("#pincheck").addEventListener("click",()=>{
+      if(cases.some((c,k)=>!fill[k])){ $("#pinfb").hidden=false; $("#pinfb").innerHTML=`<div class="v bad">Put a tile on every case first.</div>`; return; }
+      let wrong=0; root.querySelectorAll(".mp-slot").forEach(el=>{ const ok=fill[el.dataset.i]===cases[+el.dataset.i].cat; el.classList.add(ok?"ok":"bad"); if(!ok) wrong++; });
+      $("#pinfb").hidden=false;
+      if(wrong){ firstTry=false; $("#pinfb").innerHTML=`<div class="v bad">${wrong} wrong. Fix the red ones and check again.</div>`; return; }
+      checked=true; $("#pincheck").hidden=true; $("#pinnext").hidden=false;
+      $("#pinfb").innerHTML=`<div class="v ok">${firstTry?"All right on the first try.":"All right."}</div><ol class="steps">${cases.map(c=>`<li><b>${esc(cfg.cats[c.cat][0])}:</b> ${esc(c.x||cfg.cats[c.cat][1])}</li>`).join("")}</ol>`;
+      if(firstTry&&mode==="student"){ done.rounds=(done.rounds||0)+1; labCredit(mod,[...new Set(cases.map(c=>c.id).filter(Boolean))]); }
+    });
+    $("#pinnext").addEventListener("click",render); $("#labback").addEventListener("click",back);
+  }
+  render();
+}
+
+function labBins(mod,back,cfg){
+  const done=labDone(mod,cfg.key);
+  function render(){
+    let round=[]; cfg.bins.forEach(([b])=>{ const one=shuffle(cfg.items.filter(x=>x[1]===b))[0]; if(one) round.push(one); });
+    round=round.concat(shuffle(cfg.items.filter(x=>!round.includes(x))).slice(0,Math.max(0,cfg.pick-round.length))); round=shuffle(round);
+    let checked=false, firstTry=true;
+    app.innerHTML=modHead(M(mod))+`<div class="examtop"><button class="chipbtn" id="labback" type="button">← ${esc(M(mod).name)} menu</button><span>${esc(cfg.label)}${done.rounds?` · ${done.rounds} perfect round${done.rounds>1?"s":""}`:""}</span></div>
+    <div class="card" id="bn"><h3 style="font-size:1.3rem;margin:0 0 4px">${esc(cfg.title)}</h3><p style="margin:0 0 12px">${esc(cfg.intro)}</p>
+      <div class="srt-tray dd-target" data-bin="">${round.map((x,k)=>`<button type="button" class="dd-tile srt-t" data-v="${k}">${esc(x[0])}</button>`).join("")}</div>
+      <div class="bn-bins">${cfg.bins.map(([b,n,s])=>`<div class="dd-target srt-bin bn-bin" data-bin="${b}"><h5>${esc(n)}</h5><small>${esc(s)}</small><div class="srt-in"></div></div>`).join("")}</div>
+      <div class="q-actions" style="margin-top:12px"><button class="btn" id="bncheck">Check</button><button class="btn ghost" id="bnnext" hidden>${esc(cfg.again)}</button></div>
+      <div class="fb" id="bnfb" hidden></div></div>`;
+    const root=$("#bn");
+    ddWire(root,(tgt,v,el)=>{ if(checked||!el) return; const box=tgt.classList.contains("srt-bin")?tgt.querySelector(".srt-in"):tgt; el.classList.remove("ok","bad"); box.appendChild(el); });
+    $("#bncheck").addEventListener("click",()=>{
+      const left=root.querySelectorAll(".srt-tray .dd-tile").length;
+      if(left){ $("#bnfb").hidden=false; $("#bnfb").innerHTML=`<div class="v bad">Place all ${left} remaining tile${left>1?"s":""} first.</div>`; return; }
+      let wrong=0; root.querySelectorAll(".srt-bin .dd-tile").forEach(el=>{ const it=round[+el.dataset.v]; const ok=el.closest(".srt-bin").dataset.bin===it[1]; el.classList.toggle("ok",ok); el.classList.toggle("bad",!ok); if(!ok) wrong++; });
+      $("#bnfb").hidden=false;
+      if(wrong){ firstTry=false; $("#bnfb").innerHTML=`<div class="v bad">${wrong} in the wrong place. Move the red tiles and check again.</div>`; return; }
+      checked=true; $("#bncheck").hidden=true; $("#bnnext").hidden=false;
+      $("#bnfb").innerHTML=`<div class="v ok">${firstTry?"Everything placed correctly on the first try.":"Everything is placed correctly."}</div><ol class="steps">${round.map(x=>`<li><b>${esc(x[0])}:</b> ${esc(x[2])}</li>`).join("")}</ol>`;
+      if(firstTry&&mode==="student"){ done.rounds=(done.rounds||0)+1; labCredit(mod,cfg.credit); }
+    });
+    $("#bnnext").addEventListener("click",render); $("#labback").addEventListener("click",back);
+  }
+  render();
+}
+
+function labOrder(mod,back,cfg){
+  const done=labDone(mod,cfg.key); let si=Math.floor(Math.random()*cfg.stories.length);
+  function render(){
+    const S=cfg.stories[si]; const n=S.steps.length; const fill={}; let checked=false, firstTry=true;
+    const name=j=>cfg.stages?cfg.stages[j][0]:`Step ${j+1}`;
+    app.innerHTML=modHead(M(mod))+`<div class="examtop"><button class="chipbtn" id="labback" type="button">← ${esc(M(mod).name)} menu</button><span>${esc(cfg.label)}${cfg.stories.length>1?` · ${esc(S.title)}`:""}</span></div>
+    <div class="card" id="kc"><h3 style="font-size:1.3rem;margin:0 0 4px">${esc(S.title)}</h3><p style="margin:0 0 12px">${esc(S.intro||cfg.intro)}</p>
+      <div class="kc-chain">${S.steps.map((_,j)=>`<div class="kc-stage"><div class="kc-n">${j+1}</div><div style="flex:1;min-width:0">${cfg.stages?`<b>${esc(name(j))}</b>`:""}<button type="button" class="dd-target kf-slot kc-slot" data-k="${j}" data-clear><span class="kf-fill">Drop here</span></button></div></div>`).join("")}</div>
+      <div class="kc-pool">${shuffle(S.steps.map((_,j)=>j)).map(j=>`<button type="button" class="dd-tile kc-ev" data-v="${j}">${esc(S.steps[j])}</button>`).join("")}</div>
+      <div class="q-actions" style="margin-top:12px"><button class="btn" id="kccheck">Check</button><button class="btn ghost" id="kcnext" hidden>${cfg.stories.length>1?"Another one":"Try again"}</button></div>
+      <div class="fb" id="kcfb" hidden></div></div>`;
+    const root=$("#kc");
+    const paint=()=>{ root.querySelectorAll(".kc-slot").forEach(el=>{ const v=fill[el.dataset.k]; el.classList.toggle("filled",v!==undefined); el.classList.remove("ok","bad"); el.querySelector(".kf-fill").textContent=v!==undefined?S.steps[v]:"Drop here"; });
+      const used=new Set(Object.values(fill).map(String)); root.querySelectorAll(".kc-pool .kc-ev").forEach(b=>b.hidden=used.has(b.dataset.v)); };
+    ddWire(root,(tgt,v)=>{ if(checked) return; const k=tgt.dataset.k; Object.keys(fill).forEach(x=>{ if(String(fill[x])===v) delete fill[x]; }); if(v!==null&&v!==undefined) fill[k]=+v; else delete fill[k]; paint(); });
+    $("#kccheck").addEventListener("click",()=>{
+      if(Object.keys(fill).length<n){ $("#kcfb").hidden=false; $("#kcfb").innerHTML=`<div class="v bad">Place all ${n} first.</div>`; return; }
+      let wrong=0; root.querySelectorAll(".kc-slot").forEach(el=>{ const ok=fill[el.dataset.k]===+el.dataset.k; el.classList.add(ok?"ok":"bad"); if(!ok) wrong++; });
+      $("#kcfb").hidden=false;
+      if(wrong){ firstTry=false; $("#kcfb").innerHTML=`<div class="v bad">${wrong} in the wrong place. Fix the red ones and check again.</div>`; return; }
+      checked=true; $("#kccheck").hidden=true; $("#kcnext").hidden=false;
+      $("#kcfb").innerHTML=`<div class="v ok">${firstTry?"All in the right order on the first try.":"All in the right order."}</div>`+(cfg.stages&&cfg.stages[0][1]?`<ol class="steps">${cfg.stages.map(([a,b])=>`<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("")}</ol>`:"")+(S.outro||cfg.outro?`<p style="margin:.4em 0 0">${esc(S.outro||cfg.outro)}</p>`:"");
+      if(firstTry&&mode==="student"){ done.rounds=(done.rounds||0)+1; labCredit(mod,cfg.credit); }
+    });
+    $("#kcnext").addEventListener("click",()=>{ si=(si+1)%cfg.stories.length; render(); }); $("#labback").addEventListener("click",back);
+  }
+  render();
+}
+
+Object.assign(LABS,{
+  osipins:pinsLab({key:"osipins",label:"Which Layer?",title:"Which OSI layer?",intro:"Six things that happen on a network. Drag a tile onto each one, or tap a tile and then a slot. One tile is an extra.",slotLabel:"Layer",cats:{"c0": ["Layer 7 · Application", "The Application layer is where network services such as HTTP, DNS, and SMTP meet the user's programs."], "c1": ["Layer 6 · Presentation", "The Presentation layer translates, compresses, and encrypts data into the form the application expects."], "c2": ["Layer 5 · Session", "The Session layer opens, maintains, and closes the conversation between two applications."], "c3": ["Layer 4 · Transport", "The Transport layer uses TCP or UDP and port numbers; its unit is the segment."], "c4": ["Layer 3 · Network", "The Network layer routes packets by IP address."], "c5": ["Layer 2 · Data Link", "The Data Link layer moves frames between devices on one network by MAC address."], "c6": ["Layer 1 · Physical", "The Physical layer is cables, connectors, radio, and the bits themselves."]},cases:[{"id": "o1", "cat": "c0", "s": "A web browser requests a page with HTTP."}, {"id": "o2", "cat": "c0", "s": "DNS turns a name into an address for an application."}, {"id": "o4", "cat": "c1", "s": "Data is converted between character encodings."}, {"id": "o5,o6", "cat": "c1", "s": "Data is compressed and encrypted into the format the application expects."}, {"id": "o7", "cat": "c2", "s": "A conversation between two applications is set up, kept open, and closed."}, {"id": "o13,o9", "cat": "c3", "s": "TCP's three-way handshake."}, {"id": "o12,o11", "cat": "c3", "s": "A segment carrying source and destination port numbers."}, {"id": "o10", "cat": "c3", "s": "UDP sends without waiting for acknowledgments."}, {"id": "o14", "cat": "c4", "s": "A router chooses a path by destination IP address."}, {"id": "o16,o15", "cat": "c4", "s": "A packet carrying source and destination IP addresses."}, {"id": "o19", "cat": "c5", "s": "A switch forwards by MAC address."}, {"id": "o21,o20", "cat": "c5", "s": "A frame carrying source and destination MAC addresses."}, {"id": "o22", "cat": "c5", "s": "An 802.1Q tag marks a frame's VLAN."}, {"id": "o24", "cat": "c6", "s": "A hub repeats an electrical signal out of every port."}, {"id": "o71", "cat": "c6", "s": "A badly crimped connector gives no link light."}, {"id": "o28", "cat": "c6", "s": "Bits travel as light down a fiber."}],pick:6,extras:1,desc:"Devices, data units, protocols, and faults. Drag in the OSI layer each one belongs to."}),
+  encap:orderLab({key:"encap",label:"Wrap It Up",intro:"Drop the events into order.",stories:[{"title": "Sending: down the stack", "intro": "A web server sends a page. Drop the five events into the order they happen as the data moves down the layers.", "steps": ["The application hands over its data.", "A TCP header with port numbers is added, making a segment.", "An IP header with addresses is added, making a packet.", "A MAC header and a trailer are added, making a frame.", "The frame leaves the interface as bits."], "outro": "Data, segment, packet, frame, bits. Each layer wraps what it was given in its own header: that is encapsulation."}, {"title": "Receiving: up the stack", "intro": "The client receives that page. Drop the five events into the order they happen as the data moves up the layers.", "steps": ["Bits arrive at the network interface.", "The frame is checked for errors and its MAC header is removed.", "The IP header is removed from the packet.", "The TCP header is removed and the segments are put back in order.", "The data is delivered to the browser."], "outro": "Bits, frame, packet, segment, data. The receiver removes the headers in the reverse order: decapsulation."}],stages:null,credit:["o12", "o16", "o21", "o26"],outro:null,desc:"Put the steps of encapsulation in order as data goes down the stack, then decapsulation as it comes back up."}),
+  portmatch:pinsLab({key:"portmatch",label:"Open the Right Port",title:"Which port?",intro:"Six firewall requests. Drag a tile onto each one, or tap a tile and then a slot. Two tiles are extras.",slotLabel:"Port",cats:{"c0": ["20/21", "FTP uses 21 for control and 20 for data, in cleartext."], "c1": ["22", "SSH, and SFTP which runs over it, use TCP 22."], "c2": ["23", "Telnet is cleartext remote command line on TCP 23."], "c3": ["25", "SMTP on TCP 25 carries mail between mail servers."], "c4": ["53", "DNS uses UDP 53 for queries and TCP 53 for zone transfers and large replies."], "c5": ["67/68", "DHCP uses UDP 67 for the server and 68 for the client."], "c6": ["69", "TFTP on UDP 69 has no authentication and is used for configurations and firmware."], "c7": ["80", "HTTP is unencrypted web traffic on TCP 80."], "c8": ["123", "NTP on UDP 123 synchronizes clocks."], "c9": ["161/162", "SNMP uses UDP 161 for polls and 162 for traps."], "c10": ["389", "LDAP is unencrypted directory access on TCP 389."], "c11": ["443", "HTTPS is web traffic over TLS on TCP 443."], "c12": ["445", "SMB on TCP 445 is Windows file and printer sharing."], "c13": ["514", "Syslog uses UDP 514."], "c14": ["587", "The N10-009 objectives list 587 as SMTPS, secure mail submission."], "c15": ["636", "LDAPS is LDAP over TLS on TCP 636."], "c16": ["1433", "Microsoft SQL Server listens on TCP 1433."], "c17": ["3389", "RDP uses TCP 3389."], "c18": ["5060/5061", "SIP signaling uses 5060, and 5061 with TLS."]},cases:[{"id": "n:FTP,p:20/21", "cat": "c0", "s": "Legacy cleartext file transfers that use one port for commands and another for data."}, {"id": "n:SSH,p:22", "cat": "c1", "s": "Administrators need an encrypted command line on the switches."}, {"id": "n:SFTP,p:22", "cat": "c1", "s": "Files must be transferred through an SSH connection."}, {"id": "n:Telnet,p:23", "cat": "c2", "s": "An old device accepts only a cleartext remote command line."}, {"id": "n:SMTP,p:25", "cat": "c3", "s": "The mail server must exchange mail with other organizations' mail servers."}, {"id": "n:DNS,p:53", "cat": "c4", "s": "Clients must be able to resolve names."}, {"id": "n:DHCP,p:67/68", "cat": "c5", "s": "Clients must be able to obtain addresses automatically."}, {"id": "n:TFTP,p:69", "cat": "c6", "s": "Switches pull their firmware with a simple transfer protocol that has no sign-in."}, {"id": "n:HTTP,p:80", "cat": "c7", "s": "An internal page is served as unencrypted web traffic."}, {"id": "n:NTP,p:123", "cat": "c8", "s": "Every device must synchronize its clock with the time server."}, {"id": "n:SNMP,p:161/162", "cat": "c9", "s": "The monitoring server polls devices and receives their traps."}, {"id": "n:LDAP,p:389", "cat": "c10", "s": "An application makes unencrypted directory lookups."}, {"id": "n:HTTPS,p:443", "cat": "c11", "s": "Customers reach the web store over TLS."}, {"id": "n:SMB,p:445", "cat": "c12", "s": "Staff open shared folders on the Windows file server."}, {"id": "n:Syslog,p:514", "cat": "c13", "s": "Routers send their log messages to the central collector."}, {"id": "n:SMTPS,p:587", "cat": "c14", "s": "Mail clients submit outgoing mail securely."}, {"id": "n:LDAPS,p:636", "cat": "c15", "s": "Directory lookups must be encrypted."}, {"id": "n:SQL Server,p:1433", "cat": "c16", "s": "The web application connects to a Microsoft SQL Server database."}, {"id": "n:RDP,p:3389", "cat": "c17", "s": "Support staff open Remote Desktop sessions to Windows servers."}, {"id": "n:SIP,p:5060/5061", "cat": "c18", "s": "Desk phones register with the call server and set up calls."}],pick:6,extras:2,desc:"Six firewall requests from a pool of twenty, described by what the traffic does. Drag in the port number to open."}),
+  appliance:pinsLab({key:"appliance",label:"Which Appliance?",title:"Which appliance or function?",intro:"Six jobs. Drag a tile onto each one, or tap a tile and then a slot. Two tiles are extras.",slotLabel:"Appliance",cats:{"c0": ["Router", "A router forwards packets between different IP networks."], "c1": ["Switch", "A switch connects devices in one LAN and forwards frames by MAC address."], "c2": ["Firewall", "A firewall permits or denies traffic by rule."], "c3": ["IDS", "An IDS detects and alerts. It sees a copy of the traffic, so it can't block."], "c4": ["IPS", "An IPS sits in the traffic path and can drop what it detects."], "c5": ["Load balancer", "A load balancer shares requests among servers."], "c6": ["Proxy", "A proxy makes requests on behalf of clients and can cache and filter."], "c7": ["NAS", "NAS shares files over the ordinary network."], "c8": ["SAN", "A SAN is a dedicated network that gives servers block-level storage."], "c9": ["Access point", "An access point bridges wireless clients onto the wired LAN."], "c10": ["Wireless controller", "A controller configures and manages many access points centrally."], "c11": ["CDN", "A content delivery network serves content from locations near the user."], "c12": ["VPN", "A VPN is an encrypted tunnel across an untrusted network."], "c13": ["QoS", "Quality of service prioritizes chosen traffic."]},cases:[{"id": "", "cat": "c0", "s": "Forward traffic between two different IP networks."}, {"id": "", "cat": "c1", "s": "Connect forty PCs in one LAN, forwarding by MAC address."}, {"id": "", "cat": "c2", "s": "Allow or block traffic between the internet and the LAN according to rules."}, {"id": "", "cat": "c3", "s": "Watch a copy of the traffic and raise an alert on an attack, without blocking anything."}, {"id": "", "cat": "c4", "s": "Sit in line with the traffic and drop an attack as it happens."}, {"id": "", "cat": "c5", "s": "Spread incoming web requests across four identical servers."}, {"id": "", "cat": "c6", "s": "Fetch web pages on behalf of users, caching and filtering them."}, {"id": "", "cat": "c7", "s": "Give the office a shared folder from a storage box plugged into the LAN."}, {"id": "", "cat": "c8", "s": "Give database servers block-level disks over a dedicated storage network."}, {"id": "", "cat": "c9", "s": "Connect wireless clients to the wired LAN."}, {"id": "", "cat": "c10", "s": "Manage the settings of sixty access points from one place."}, {"id": "", "cat": "c11", "s": "Serve a website's images from servers close to each visitor."}, {"id": "", "cat": "c12", "s": "Give a remote worker an encrypted tunnel into the office network."}, {"id": "", "cat": "c13", "s": "Give voice packets priority over file downloads."}],pick:6,extras:2,desc:"Six jobs from a pool of fourteen: route, switch, filter, detect, balance, store, tunnel. Drag in the appliance or function that does each one."}),
+  cloudsort:binsLab({key:"cloudsort",label:"As a Service",title:"IaaS, PaaS, or SaaS?",intro:"Sort each description to its cloud service model. Drag each one into a box, or tap it and then a box.",bins:[["iaas", "IaaS", "You rent the hardware: servers, storage, networks."], ["paas", "PaaS", "You bring the code; the platform is run for you."], ["saas", "SaaS", "You just use the finished application."]],items:[["Rent virtual machines and install your own operating system", "iaas", "Infrastructure is what is rented; everything from the OS up is yours."], ["Rent storage and virtual networks by the hour", "iaas", "Storage and networking are infrastructure."], ["You patch the operating system yourself", "iaas", "In IaaS the customer manages the OS."], ["Upload your code; the provider runs the OS, runtime, and scaling", "paas", "A platform runs your application without you managing servers."], ["Developers get a ready-made environment to build and test an app", "paas", "PaaS exists for building and deploying applications."], ["A managed database where you never see the server", "paas", "The provider runs the database platform; you supply the data and queries."], ["Staff read their email in a browser", "saas", "Web mail is a finished application delivered as a service."], ["A subscription accounting program with nothing to install", "saas", "The whole application is the service."], ["You manage only your users and your data", "saas", "In SaaS the provider manages everything else."]],pick:7,credit:[],desc:"Sort descriptions to IaaS, PaaS, or SaaS by who manages what."}),
+  topo:pinsLab({key:"topo",label:"Topology Match",title:"Which topology or traffic flow?",intro:"Six networks. Drag a tile onto each one, or tap a tile and then a slot. Two tiles are extras.",slotLabel:"Topology",cats:{"c0": ["Mesh", "In a full mesh every node links to every other, which gives the most redundancy at the most cost."], "c1": ["Star / hub and spoke", "Spokes connect only to the hub, so the hub is the single point of failure."], "c2": ["Spine and leaf", "Every leaf switch connects to every spine, so any two servers are the same number of hops apart."], "c3": ["Point to point", "A point-to-point link joins exactly two endpoints."], "c4": ["Three-tier", "Core, distribution, and access are the three tiers of the hierarchical model."], "c5": ["Collapsed core", "A collapsed core merges the core and distribution layers."], "c6": ["Hybrid", "A hybrid topology combines two or more types."], "c7": ["North-south traffic", "North-south traffic enters or leaves the data center."], "c8": ["East-west traffic", "East-west traffic stays inside the data center."]},cases:[{"id": "", "cat": "c0", "s": "Every site has a direct link to every other site."}, {"id": "", "cat": "c1", "s": "Each branch office connects only to headquarters."}, {"id": "", "cat": "c2", "s": "In a data center, every access switch connects to every switch in the layer above, and to nothing else."}, {"id": "", "cat": "c3", "s": "One dedicated link joins two buildings."}, {"id": "", "cat": "c4", "s": "A large campus network with separate core, distribution, and access layers."}, {"id": "", "cat": "c5", "s": "A small campus combines the core and distribution layers in one pair of switches."}, {"id": "", "cat": "c6", "s": "A ring of core sites, each with its own star of branches."}, {"id": "", "cat": "c7", "s": "Traffic between the data center's servers and users on the internet."}, {"id": "", "cat": "c8", "s": "Traffic between two servers in the same data center."}],pick:6,extras:2,desc:"Mesh, hub and spoke, spine and leaf, three-tier, collapsed core, and the two traffic directions. Drag in the name for each description."}),
+  addrsort:binsLab({key:"addrsort",label:"Sort the Address",title:"Private, public, APIPA, or loopback?",intro:"Sort each IPv4 address. Several sit just outside a reserved range on purpose. Drag each one into a box, or tap it and then a box.",bins:[["priv", "Private", "10.x.x.x, 172.16 to 172.31, and 192.168.x.x (RFC 1918). Not routed on the internet."], ["pub", "Public", "Routable on the internet."], ["apipa", "APIPA", "169.254.x.x. Self-assigned when no DHCP server answers."], ["loop", "Loopback", "127.x.x.x. The device itself."]],items:[["10.200.3.4", "priv", "Everything starting with 10 is private."], ["172.16.0.9", "priv", "172.16 is the first block of the 172 private range."], ["172.31.250.7", "priv", "172.31 is the last block of the 172 private range."], ["192.168.100.25", "priv", "Everything starting with 192.168 is private."], ["172.32.1.1", "pub", "The private range stops at 172.31. 172.32 is public."], ["172.15.4.4", "pub", "The private range starts at 172.16. 172.15 is public."], ["192.169.0.10", "pub", "Only 192.168 is private. 192.169 is public."], ["11.2.3.4", "pub", "Only addresses starting with 10 are private. 11 is public."], ["8.8.8.8", "pub", "A well-known public DNS server address."], ["169.254.17.3", "apipa", "169.254 means the device gave itself an address because DHCP did not answer."], ["169.254.200.200", "apipa", "Any 169.254 address is APIPA."], ["169.253.1.1", "pub", "Only 169.254 is APIPA. 169.253 is public."], ["127.0.0.1", "loop", "The usual loopback address."], ["127.45.6.7", "loop", "Every address starting with 127 is loopback."], ["128.0.0.1", "pub", "Loopback is 127 only. 128 is public."]],pick:10,credit:[],desc:"Sort IPv4 addresses into private, public, APIPA, and loopback. Several sit one step outside a range, such as 172.32.1.1."}),
+  classsort:binsLab({key:"classsort",label:"Which Class?",title:"Which address class?",intro:"Sort each IPv4 address by its first octet. Drag each one into a box, or tap it and then a box.",bins:[["a", "Class A", "First octet 1 to 126."], ["b", "Class B", "First octet 128 to 191."], ["c", "Class C", "First octet 192 to 223."], ["d", "Class D", "First octet 224 to 239. Multicast."], ["e", "Class E", "First octet 240 to 255. Experimental."]],items:[["10.1.1.1", "a", "10 falls in 1 to 126."], ["126.0.0.1", "a", "126 is the last Class A first octet."], ["64.5.6.7", "a", "64 falls in 1 to 126."], ["128.0.0.1", "b", "128 is the first Class B first octet."], ["172.16.5.5", "b", "172 falls in 128 to 191."], ["191.255.0.1", "b", "191 is the last Class B first octet."], ["192.0.2.1", "c", "192 is the first Class C first octet."], ["223.1.1.1", "c", "223 is the last Class C first octet."], ["200.10.20.30", "c", "200 falls in 192 to 223."], ["224.0.0.5", "d", "224 is the first multicast octet."], ["239.1.1.1", "d", "239 is the last Class D first octet."], ["240.0.0.1", "e", "240 and above are Class E."]],pick:10,credit:[],desc:"Sort IPv4 addresses into classes A to E by first octet, including the boundary values."}),
+  lpm:orderLab({key:"lpm",label:"Longest Prefix Wins",intro:"Drop the routes into the order the router prefers them.",stories:[{"title": "A packet for 10.1.2.77", "intro": "A router has a packet for 10.1.2.77. All five routes below match it. Drop them in the order the router prefers them.", "steps": ["10.1.2.64/26", "10.1.2.0/24", "10.1.0.0/16", "10.0.0.0/8", "0.0.0.0/0"], "outro": "10.1.2.64/26 covers .64 to .127, which includes .77. The longest prefix is the most specific match, so it wins. The default route, /0, matches everything and is used only when nothing else does."}, {"title": "A packet for 172.20.9.130", "intro": "A router has a packet for 172.20.9.130. All five routes below match it. Drop them in the order the router prefers them.", "steps": ["172.20.9.128/25", "172.20.8.0/22", "172.20.0.0/16", "172.16.0.0/12", "0.0.0.0/0"], "outro": "172.20.9.128/25 covers .128 to .255, and 172.20.8.0/22 covers 172.20.8.0 to 172.20.11.255. The longest prefix is the most specific match, so it wins. The default route, /0, matches everything and is used only when nothing else does."}, {"title": "A packet for 192.168.50.9", "intro": "A router has a packet for 192.168.50.9. All five routes below match it. Drop them in the order the router prefers them.", "steps": ["192.168.50.8/30", "192.168.50.0/27", "192.168.50.0/24", "192.168.0.0/16", "0.0.0.0/0"], "outro": "192.168.50.8/30 covers .8 to .11, and 192.168.50.0/27 covers .0 to .31. The longest prefix is the most specific match, so it wins. The default route, /0, matches everything and is used only when nothing else does."}],stages:[["Used first", ""], ["Second", ""], ["Third", ""], ["Fourth", ""], ["Last resort", ""]],credit:[],outro:null,desc:"A packet matches five routes at once. Put them in the order the router prefers, from the longest prefix to the default route. Three packets."}),
+  routematch:pinsLab({key:"routematch",label:"Routing Match",title:"Which routing term?",intro:"Six descriptions. Drag a tile onto each one, or tap a tile and then a slot. Two tiles are extras.",slotLabel:"Term",cats:{"c0": ["OSPF", "OSPF is an open-standard link-state protocol that uses cost and areas."], "c1": ["EIGRP", "EIGRP is the advanced distance-vector protocol developed by Cisco."], "c2": ["BGP", "BGP is the path-vector protocol that connects autonomous systems."], "c3": ["Static route", "A static route is entered by hand and never changes by itself."], "c4": ["Default route", "The default route, 0.0.0.0/0, is used when nothing more specific matches."], "c5": ["NAT", "NAT translates addresses as packets cross the router."], "c6": ["PAT", "PAT lets many hosts share one public address, told apart by port numbers."], "c7": ["FHRP", "A first hop redundancy protocol lets two routers share one virtual gateway address."], "c8": ["Subinterface", "Subinterfaces put several VLANs on one physical router port."], "c9": ["Administrative distance", "Administrative distance ranks how far each source of routes is trusted. Lower wins."]},cases:[{"id": "", "cat": "c0", "s": "An open-standard interior protocol where every router builds a map of the network and uses cost."}, {"id": "", "cat": "c1", "s": "An interior protocol developed by Cisco that is an advanced distance-vector design."}, {"id": "", "cat": "c2", "s": "The protocol that exchanges routes between autonomous systems across the internet."}, {"id": "", "cat": "c3", "s": "A route typed in by an administrator for a small branch with one way out."}, {"id": "", "cat": "c4", "s": "The route used when no other entry in the table matches."}, {"id": "", "cat": "c5", "s": "Translate a server's private address to one public address of its own."}, {"id": "", "cat": "c6", "s": "Two hundred inside hosts share one public address, told apart by port numbers."}, {"id": "", "cat": "c7", "s": "Two routers share one virtual gateway address, so hosts keep working if one router fails."}, {"id": "", "cat": "c8", "s": "One physical router port carries three VLANs, each with its own logical interface."}, {"id": "", "cat": "c9", "s": "Two routing protocols offer a route to the same network, and the router must decide which source to trust."}],pick:6,extras:2,desc:"OSPF, EIGRP, BGP, static and default routes, NAT and PAT, FHRP, subinterfaces, and administrative distance. Drag in the term for each description."}),
+  switchmatch:pinsLab({key:"switchmatch",label:"Switching Match",title:"Which switching feature?",intro:"Six situations. Drag a tile onto each one, or tap a tile and then a slot. Two tiles are extras.",slotLabel:"Feature",cats:{"c0": ["VLAN", "A VLAN is a separate broadcast domain on the same switches."], "c1": ["802.1Q trunk", "A trunk carries several VLANs on one link, each frame tagged with its VLAN."], "c2": ["Native VLAN", "The native VLAN's frames cross a trunk untagged. It must match at both ends."], "c3": ["Voice VLAN", "A voice VLAN separates phone traffic from the PC that shares the port."], "c4": ["Link aggregation", "Link aggregation bundles links into one logical link."], "c5": ["Spanning tree", "Spanning tree blocks redundant paths so frames can't loop."], "c6": ["Jumbo frames", "Jumbo frames raise the MTU above 1500 bytes."], "c7": ["Speed and duplex", "A duplex mismatch causes late collisions and poor throughput."], "c8": ["SVI", "A switch virtual interface gives a VLAN a routed IP address on the switch."]},cases:[{"id": "", "cat": "c0", "s": "Split one switch into separate broadcast domains."}, {"id": "", "cat": "c1", "s": "Carry four VLANs over one link between two switches."}, {"id": "", "cat": "c2", "s": "The one VLAN whose frames cross a trunk without a tag."}, {"id": "", "cat": "c3", "s": "A desk phone and the PC plugged into it share a switch port but need separate VLANs."}, {"id": "", "cat": "c4", "s": "Bundle two links between switches into one logical link for more bandwidth and redundancy."}, {"id": "", "cat": "c5", "s": "Redundant links between switches must not cause a loop."}, {"id": "", "cat": "c6", "s": "Storage traffic should use frames larger than 1500 bytes."}, {"id": "", "cat": "c7", "s": "One end of a link is at half duplex and the other at full, and the link is slow with late collisions."}, {"id": "", "cat": "c8", "s": "Give a VLAN an IP address on a Layer 3 switch so it can route."}],pick:6,extras:2,desc:"VLANs, trunks, the native VLAN, voice VLANs, link aggregation, spanning tree, jumbo frames, duplex, and SVIs. Drag in the feature for each situation."}),
+  mediapick:pinsLab({key:"mediapick",label:"Pick the Media",title:"Which cable, connector, or transceiver?",intro:"Six jobs. Drag a tile onto each one, or tap a tile and then a slot. Two tiles are extras.",slotLabel:"Media",cats:{"c0": ["Single-mode fiber", "Single-mode fiber carries one beam of laser light for many kilometers."], "c1": ["Multimode fiber", "Multimode fiber and its optics cost less and suit short distances."], "c2": ["DAC / twinax", "A direct attach copper cable has the transceivers built onto its ends and is the cheapest choice within a rack."], "c3": ["Coaxial cable", "Cable internet service is delivered on coaxial cable."], "c4": ["Plenum cable", "Plenum-rated cable has a fire-resistant, low-smoke jacket for air-handling spaces."], "c5": ["LC", "LC is the small fiber connector found on most transceivers."], "c6": ["SC", "SC is the square push-pull fiber connector."], "c7": ["ST", "ST is the round bayonet fiber connector."], "c8": ["MPO", "MPO carries many fibers in one connector for 40 Gbps and faster."], "c9": ["F-type", "The F-type connector screws onto coaxial cable."], "c10": ["BNC", "BNC is the bayonet connector for coaxial cable."], "c11": ["RJ45", "RJ45 is the eight-position plug for twisted-pair Ethernet."], "c12": ["RJ11", "RJ11 is the smaller plug for telephone lines."], "c13": ["SFP", "An SFP is a small hot-swappable transceiver for one link."], "c14": ["QSFP", "A QSFP carries four lanes in one module."]},cases:[{"id": "m5", "cat": "c0", "s": "A link between two sites 20 kilometers apart."}, {"id": "m6", "cat": "c1", "s": "A fiber link between two floors of one building, at the lowest cost."}, {"id": "m12", "cat": "c2", "s": "A 10 Gbps link from a server to the switch at the top of the same rack."}, {"id": "m23", "cat": "c3", "s": "The cable provider's line into the modem."}, {"id": "m14", "cat": "c4", "s": "Cable run through the air-handling space above a ceiling."}, {"id": "m7", "cat": "c5", "s": "The small, latched fiber connector used on most transceiver modules."}, {"id": "m29", "cat": "c6", "s": "The square fiber connector that pushes in and pulls out."}, {"id": "m30", "cat": "c7", "s": "The round fiber connector that locks with a twist."}, {"id": "m8", "cat": "c8", "s": "One connector that holds twelve fibers for a 40 Gbps link."}, {"id": "m9", "cat": "c9", "s": "The threaded connector on a cable modem."}, {"id": "m10", "cat": "c10", "s": "The twist-lock connector on old coaxial network and video cables."}, {"id": "m28", "cat": "c11", "s": "The eight-pin plug on a twisted-pair Ethernet cable."}, {"id": "m11", "cat": "c12", "s": "The small plug on a telephone line."}, {"id": "m31", "cat": "c13", "s": "A small hot-swappable module that gives a switch port one fiber link."}, {"id": "m13", "cat": "c14", "s": "A hot-swappable module that carries four lanes through one port."}],pick:6,extras:2,desc:"Six jobs from a pool of fifteen: a 20 km link, a rack-to-switch link, a ceiling air space, and connectors described by shape. Drag in the cable, connector, or transceiver."}),
+  bandsort:binsLab({key:"bandsort",label:"Which Band?",title:"2.4, 5, or 6 GHz?",intro:"Sort each fact to the wireless band it describes. Drag each one into a box, or tap it and then a box.",bins:[["b24", "2.4 GHz", "Longest range, most crowded."], ["b5", "5 GHz", "More channels, shorter range."], ["b6", "6 GHz", "Newest and least crowded."]],items:[["Only three channels that don't overlap: 1, 6, and 11", "b24", "2.4 GHz channels are 22 MHz wide in a band that fits only three without overlap."], ["Shares its band with microwave ovens and Bluetooth", "b24", "Many non-Wi-Fi devices use 2.4 GHz."], ["Best at passing through walls", "b24", "Lower frequencies travel farther and penetrate better."], ["802.11b and 802.11g use only this band", "b24", "Both are 2.4 GHz standards."], ["802.11a and 802.11ac use only this band", "b5", "Both are 5 GHz standards."], ["Some of its channels are shared with weather radar", "b5", "Those are the DFS channels in 5 GHz."], ["Channels numbered from 36 to 165", "b5", "That is the 5 GHz channel numbering."], ["Opened to Wi-Fi by Wi-Fi 6E", "b6", "Wi-Fi 6E extended 802.11ax into 6 GHz."], ["WPA3 is mandatory here", "b6", "Devices in 6 GHz must use WPA3."], ["The shortest range of the three", "b6", "The highest frequency fades fastest."]],pick:8,credit:["m15", "m16", "m33", "m17"],desc:"Sort facts to the 2.4, 5, or 6 GHz band: channels, range, standards, and security."}),
+  dnsmatch:pinsLab({key:"dnsmatch",label:"DNS Record Match",title:"Which DNS record?",intro:"Six jobs. Drag a tile onto each one, or tap a tile and then a slot. One tile is an extra.",slotLabel:"Record",cats:{"c0": ["A", "An A record maps a name to an IPv4 address."], "c1": ["AAAA", "An AAAA record maps a name to an IPv6 address."], "c2": ["CNAME", "A CNAME makes one name an alias of another."], "c3": ["MX", "An MX record names a domain's mail server."], "c4": ["TXT", "TXT records hold text such as SPF and DKIM settings."], "c5": ["NS", "NS records name the zone's authoritative servers."], "c6": ["PTR", "A PTR record maps an address back to a name."]},cases:[{"id": "", "cat": "c0", "s": "Point www to 198.51.100.10."}, {"id": "", "cat": "c1", "s": "Point www to 2001:db8::10."}, {"id": "", "cat": "c2", "s": "Make shop.example.com another name for store.example.com."}, {"id": "", "cat": "c3", "s": "Tell other mail servers where to deliver the domain's mail."}, {"id": "", "cat": "c4", "s": "Publish the SPF line that lists which servers may send the domain's mail."}, {"id": "", "cat": "c5", "s": "State which servers are authoritative for the zone."}, {"id": "", "cat": "c6", "s": "Let a reverse lookup of 198.51.100.10 return a name."}],pick:6,extras:1,desc:"Match six jobs to A, AAAA, CNAME, MX, TXT, NS, and PTR records."}),
+  dora:orderLab({key:"dora",label:"DHCP in Four Steps",intro:"Drop each message onto its step.",stories:[{"title": "A laptop joins the network", "intro": "A laptop with no address plugs in. Drop each message onto its step.", "steps": ["The laptop broadcasts: is there a DHCP server out there?", "A server replies with an address the laptop could use.", "The laptop broadcasts that it wants the address it was offered.", "The server confirms, and the lease begins."], "outro": "Discover, Offer, Request, Acknowledge: DORA. The request is broadcast so that any other server that made an offer knows it was declined."}, {"title": "Who sends it, and how", "intro": "Four descriptions of DHCP messages. Drop each onto its step.", "steps": ["Sent by the client to everyone, from 0.0.0.0, because it has no address yet.", "Sent by the server, carrying a proposed address, mask, gateway, and lease time.", "Sent by the client, naming the server whose offer it accepts.", "Sent by the server as the final confirmation."]}],stages:[["Discover", "The client looks for a server."], ["Offer", "A server proposes an address."], ["Request", "The client asks for that address."], ["Acknowledge", "The server confirms the lease."]],credit:[],outro:null,desc:"Place the four DHCP messages on Discover, Offer, Request, and Acknowledge: first by what is said, then by who sends it."}),
+  drmatch:pinsLab({key:"drmatch",label:"Recovery Match",title:"Which recovery term?",intro:"Six statements. Drag a tile onto each one, or tap a tile and then a slot. Two tiles are extras.",slotLabel:"Term",cats:{"c0": ["RPO", "The recovery point objective is how much data, measured in time, may be lost."], "c1": ["RTO", "The recovery time objective is how long the service may be down."], "c2": ["MTTR", "Mean time to repair is the average time to fix a failure."], "c3": ["MTBF", "Mean time between failures is the average running time between breakdowns."], "c4": ["Cold site", "A cold site has space and power but no equipment."], "c5": ["Warm site", "A warm site has equipment, but data must be restored first."], "c6": ["Hot site", "A hot site is a running duplicate with current data."], "c7": ["Active-active", "In active-active, every site carries traffic all the time."], "c8": ["Active-passive", "In active-passive, the standby waits for a failure."], "c9": ["Tabletop exercise", "A tabletop exercise is a discussion-only walk through the plan."]},cases:[{"id": "", "cat": "c0", "s": "No more than fifteen minutes of data may be lost."}, {"id": "", "cat": "c1", "s": "The service must be running again within four hours."}, {"id": "", "cat": "c2", "s": "The average time it takes to repair a failed device."}, {"id": "", "cat": "c3", "s": "The average time a device runs before it fails."}, {"id": "", "cat": "c4", "s": "An empty room with power and cooling; equipment has to be brought in."}, {"id": "", "cat": "c5", "s": "Equipment is in place, but data must be restored from backups before work resumes."}, {"id": "", "cat": "c6", "s": "A fully equipped duplicate with current data, ready within minutes."}, {"id": "", "cat": "c7", "s": "Both data centers carry live traffic all the time."}, {"id": "", "cat": "c8", "s": "The second data center stands by and takes over only when the first fails."}, {"id": "", "cat": "c9", "s": "The team talks through the recovery plan around a table, touching no systems."}],pick:6,extras:2,desc:"RPO and RTO, MTTR and MTBF, cold, warm, and hot sites, active-active and active-passive. Drag in the term for each statement."}),
+  attackid:pinsLab({key:"attackid",label:"Name the Attack",title:"Which attack?",intro:"Six incidents. Drag a tile onto each one, or tap a tile and then a slot. Two tiles are extras.",slotLabel:"Attack",cats:{"c0": ["DDoS", "A distributed denial of service floods a target from many sources."], "c1": ["VLAN hopping", "VLAN hopping abuses trunking or double tagging to reach another VLAN."], "c2": ["MAC flooding", "MAC flooding fills the switch's address table so it floods frames out of every port."], "c3": ["ARP poisoning", "ARP poisoning links the attacker's MAC address to another host's IP address."], "c4": ["DNS poisoning", "DNS poisoning plants a false record in a resolver."], "c5": ["Rogue DHCP server", "A rogue DHCP server hands out settings that route traffic through the attacker."], "c6": ["Rogue access point", "A rogue access point is any unauthorized AP on the network."], "c7": ["Evil twin", "An evil twin copies a legitimate network's name to lure clients."], "c8": ["On-path attack", "An on-path attacker relays and can read or change traffic between two parties."], "c9": ["Phishing", "Phishing is a fraudulent message that lures the victim to give up credentials."], "c10": ["Dumpster diving", "Dumpster diving is searching discarded material."], "c11": ["Shoulder surfing", "Shoulder surfing is watching someone enter information."], "c12": ["Tailgating", "Tailgating is following an authorized person through a door."]},cases:[{"id": "s34", "cat": "c0", "s": "Thousands of hijacked devices flood a web server until it stops answering."}, {"id": "s35", "cat": "c1", "s": "An attacker adds a second 802.1Q tag to reach a VLAN he isn't in."}, {"id": "s36", "cat": "c2", "s": "A switch's address table is filled with fake entries until it sends frames out of every port."}, {"id": "s37", "cat": "c3", "s": "Fake replies tell every PC that the gateway's IP address belongs to the attacker's MAC address."}, {"id": "s38", "cat": "c4", "s": "A resolver is given a false record, so a bank's name leads to a fake site."}, {"id": "s39", "cat": "c5", "s": "An unauthorized device hands out addresses with the wrong gateway."}, {"id": "s40", "cat": "c6", "s": "An employee plugs a home wireless router into a wall jack."}, {"id": "s41", "cat": "c7", "s": "An attacker's access point broadcasts the company's network name from the car park."}, {"id": "s42", "cat": "c8", "s": "An attacker silently relays traffic between a user and a website, reading it as it passes."}, {"id": "s43", "cat": "c9", "s": "An email links to a copy of the sign-in page."}, {"id": "s44", "cat": "c10", "s": "Network diagrams are taken from the recycling bin."}, {"id": "s45", "cat": "c11", "s": "Someone watches an administrator type a password."}, {"id": "s46", "cat": "c12", "s": "A stranger follows an employee through the badge door."}],pick:6,extras:2,desc:"Six incidents from a pool of thirteen: a double-tagged frame, a full MAC table, fake ARP replies, a copied network name. Drag in the attack's name."}),
+  defense:pinsLab({key:"defense",label:"Pick the Defense",title:"Which defense?",intro:"Six requirements. Drag a tile onto each one, or tap a tile and then a slot. Two tiles are extras.",slotLabel:"Defense",cats:{"c0": ["Port security", "Port security limits which, and how many, MAC addresses a switch port accepts."], "c1": ["802.1X", "802.1X authenticates the device or user before the port passes traffic."], "c2": ["MAC filtering", "MAC filtering is an allow list of hardware addresses."], "c3": ["ACL", "An access control list permits or denies traffic by address and port."], "c4": ["URL filtering", "URL filtering blocks specific web addresses."], "c5": ["Content filtering", "Content filtering blocks by the category or content of a site."], "c6": ["Screened subnet", "A screened subnet holds public-facing servers between the internet and the internal network."], "c7": ["Disable unused ports", "A disabled port can't be used by whoever plugs in."], "c8": ["Change default passwords", "Default credentials are published and must be changed."], "c9": ["Honeypot", "A honeypot is a decoy that attracts and records attackers."], "c10": ["Geofencing", "Geofencing allows or blocks access by physical location."], "c11": ["MFA", "Multifactor authentication needs a second kind of proof."]},cases:[{"id": "s51", "cat": "c0", "s": "A switch port should accept only the first MAC address it learns."}, {"id": "s52", "cat": "c1", "s": "A device must authenticate against RADIUS before its switch port passes any traffic."}, {"id": "s53", "cat": "c2", "s": "Only hardware addresses on a list may join the wireless network."}, {"id": "s55", "cat": "c3", "s": "A router should permit only TCP 443 from the guest network to the web server."}, {"id": "s56", "cat": "c4", "s": "One specific web address must be blocked."}, {"id": "s57", "cat": "c5", "s": "Every site in the gambling category must be blocked."}, {"id": "s58", "cat": "c6", "s": "A public web server must be reachable from the internet but kept apart from the internal LAN."}, {"id": "s48", "cat": "c7", "s": "Empty wall jacks in the lobby are live."}, {"id": "s50", "cat": "c8", "s": "A new switch still signs in with the maker's published password."}, {"id": "s27", "cat": "c9", "s": "A decoy server exists only to attract attackers and record what they do."}, {"id": "s24", "cat": "c10", "s": "Sign-ins should work only from inside the country."}, {"id": "s15", "cat": "c11", "s": "A stolen password alone must not be enough to sign in."}],pick:6,extras:2,desc:"Six requirements from a pool of twelve: lock a port to one MAC address, authenticate before access, isolate a public server. Drag in the control."}),
+  sevensteps:orderLab({key:"sevensteps",label:"Seven Steps",intro:"Drop each action onto its step.",stories:[{"title": "The printers stopped", "intro": "Seven things a technician did about printers that stopped working. Drop each onto the step of the troubleshooting methodology it belongs to.", "steps": ["Asks which users can't print and learns that a switch was replaced yesterday.", "Suspects the printers' port on the new switch is in the wrong VLAN.", "Checks the port on the switch and finds it in VLAN 1, not VLAN 30.", "Decides to move the port at lunchtime, noting that the printers will drop for a moment.", "Assigns the port to VLAN 30.", "Prints a test page from each department and labels the port so it isn't changed again.", "Records the cause, the fix, and the lesson in the ticket."]}, {"title": "Slow Wi-Fi in the lobby", "intro": "Seven things a technician did about slow Wi-Fi. Drop each onto the step of the troubleshooting methodology it belongs to.", "steps": ["Asks reception when it started and reproduces the slowness on her own laptop.", "Suspects interference from the café that opened next door.", "Runs a Wi-Fi analyzer and sees the café's network on the same channel.", "Decides to change the channel after hours and warns reception of a brief outage.", "Moves the access point to a clear channel.", "Runs speed tests in the lobby and sets an alert for channel congestion.", "Updates the wireless documentation and closes the ticket."]}],stages:[["Identify the problem", "Gather information, question users, find what changed."], ["Establish a theory", "Question the obvious; consider several approaches."], ["Test the theory", "Confirm it, or form a new theory or escalate."], ["Plan of action", "Plan the fix and identify its potential effects."], ["Implement or escalate", "Make the change, or hand it to someone who can."], ["Verify and prevent", "Confirm full functionality; add preventive measures."], ["Document", "Findings, actions, outcomes, and lessons learned."]],credit:["lab"],outro:null,desc:"Seven things a technician did, to place on the seven steps of the troubleshooting methodology. Two cases."}),
+  cmdpick:pinsLab({key:"cmdpick",label:"Which Command?",title:"Which command?",intro:"Six jobs. Drag a tile onto each one, or tap a tile and then a slot. Two tiles are extras.",slotLabel:"Command",cats:{"c0": ["ping", "ping tests whether a host answers."], "c1": ["traceroute / tracert", "traceroute lists each router on the way to a destination."], "c2": ["nslookup or dig", "nslookup and dig query DNS."], "c3": ["tcpdump", "tcpdump captures packets at the command line."], "c4": ["netstat", "netstat lists connections and listening ports."], "c5": ["ipconfig / ip", "ipconfig (Windows) and ip (Linux) show the host's address settings."], "c6": ["arp", "arp shows the host's table of IP-to-MAC mappings."], "c7": ["Nmap", "Nmap scans hosts for open ports and services."], "c8": ["show mac-address-table", "The MAC address table lists the port each MAC address was learned on."], "c9": ["show route", "The routing table lists known networks and next hops."], "c10": ["show interface", "show interface reports status, speed, duplex, and error counters."], "c11": ["show config", "show config displays the device's configuration."], "c12": ["show vlan", "show vlan lists VLANs and their member ports."], "c13": ["show power", "show power reports PoE budget and per-port draw."], "c14": ["LLDP / CDP", "LLDP and CDP report the directly connected neighbor."]},cases:[{"id": "ping", "cat": "c0", "s": "Check whether a host answers at all."}, {"id": "traceroute / tracert", "cat": "c1", "s": "List every router on the path to a destination."}, {"id": "nslookup,dig", "cat": "c2", "s": "Check which address DNS returns for a name."}, {"id": "tcpdump", "cat": "c3", "s": "Capture packets on a Linux server's interface from the command line."}, {"id": "netstat", "cat": "c4", "s": "List the ports a server is listening on."}, {"id": "ipconfig / ip", "cat": "c5", "s": "See this host's own address, mask, and gateway."}, {"id": "arp", "cat": "c6", "s": "See which MAC address this host has learned for its gateway."}, {"id": "Nmap", "cat": "c7", "s": "Scan a subnet to find which hosts have TCP 3389 open."}, {"id": "show mac-address-table", "cat": "c8", "s": "Find which switch port a given MAC address is connected to."}, {"id": "show route", "cat": "c9", "s": "See which next hop a router will use for a network."}, {"id": "show interface", "cat": "c10", "s": "Check a port's speed, duplex, and error counters."}, {"id": "show config", "cat": "c11", "s": "Read the configuration a switch is running."}, {"id": "show vlan", "cat": "c12", "s": "List the VLANs and which ports belong to each."}, {"id": "show power", "cat": "c13", "s": "See how much PoE power each port is drawing."}, {"id": "LLDP / CDP", "cat": "c14", "s": "Learn which device is at the other end of a cable without tracing it."}],pick:6,extras:2,desc:"Six jobs from a pool of fifteen host and device commands: find a MAC address's port, check duplex, list listening ports, scan a subnet. Drag in the command."}),
+  toolpick:pinsLab({key:"toolpick",label:"Grab the Right Tool",title:"Which tool?",intro:"Six jobs. Drag a tile onto each one, or tap a tile and then a slot. One tile is an extra.",slotLabel:"Tool",cats:{"c0": ["Toner", "A tone generator and probe trace one cable among many."], "c1": ["Cable tester", "A cable tester checks each wire for opens, shorts, and miswires."], "c2": ["Visual fault locator", "A visual fault locator sends visible red light down a fiber; it glows at a break."], "c3": ["Tap", "A tap copies the traffic on a link to a monitoring tool."], "c4": ["Wi-Fi analyzer", "A Wi-Fi analyzer shows nearby networks, channels, and signal strength."], "c5": ["Protocol analyzer", "A protocol analyzer decodes captured packets."], "c6": ["Speed tester", "A speed tester measures throughput."]},cases:[{"id": "Toner", "cat": "c0", "s": "Find which unlabeled cable in the closet goes to room 214."}, {"id": "Cable tester", "cat": "c1", "s": "Check a new patch cable for swapped or broken wires."}, {"id": "Visual fault locator", "cat": "c2", "s": "Find where a fiber patch cord is broken."}, {"id": "Taps", "cat": "c3", "s": "Copy everything crossing a link to an analyzer without interrupting it."}, {"id": "Wi-Fi analyzer", "cat": "c4", "s": "See which channels the neighboring networks are using."}, {"id": "Protocol analyzer", "cat": "c5", "s": "Open a packet capture and read the conversation packet by packet."}, {"id": "Speed tester", "cat": "c6", "s": "Measure the throughput the internet connection is actually delivering."}],pick:6,extras:1,desc:"Trace a cable, test a patch lead, find a fiber break, tap a link, survey Wi-Fi channels. Drag in the tool for each job."})
+});
+let labMod=null;
+const LAB_MODS={"osi": ["osipins", "encap"], "ports": ["portmatch"], "concepts": ["appliance", "cloudsort", "topo"], "subnet": ["addrsort", "classsort"], "routing": ["lpm", "routematch", "switchmatch"], "media": ["mediapick", "bandsort"], "netops": ["dnsmatch", "dora", "drmatch"], "security": ["attackid", "defense"], "ladder": ["sevensteps"], "tools": ["cmdpick", "toolpick"]}, LAB_LAND={"osi": "#osistrip", "media": "#mstrip", "concepts": "#ob-all", "routing": "#ob-all", "netops": "#ob-all", "security": ".acro-modes", "ladder": ".acro-modes", "tools": ".acro-modes", "ports": ".acro-modes", "subnet": "#snstart"};
+/* Each module's landing page gets a "Hands-on labs" card. The module views differ, so the card is added whenever a landing page is drawn. */
+function labsInject(){
+  const h=labMod, ids=LAB_MODS[h]; if(!ids||$("#labstrip")||$("#labback")||!app.querySelector(LAB_LAND[h])) return;
+  const d=(P.labs||{})[h]||{}; const el=document.createElement("div"); el.className="card"; el.id="labstrip"; el.style.marginTop="16px";
+  el.innerHTML=`<h3 style="font-size:1.4rem">Hands-on labs</h3><p class="note" style="margin:.3em 0 12px">${LAB_REQ.includes(h)?`Drag-and-drop practice. The labs are ${Math.round(LAB_SHARE*100)}% of this module's mastery, and each counts in full after ${LAB_ROUNDS} rounds solved on the first check.`:`Drag-and-drop practice. A lab solved on the first check counts as one of the correct answers each item needs.`}</p><div class="acro-modes">${ids.map(k=>`<div class="acro-mode"><h4>${esc(LABS[k].name)}${LAB_REQ.includes(h)?` <span class="tag" style="vertical-align:middle">${labRounds(h,k)} of ${LAB_ROUNDS} rounds</span>`:(d[k]||{}).rounds?` <span class="tag" style="vertical-align:middle">Done</span>`:""}</h4><p>${esc(LABS[k].desc)}</p><button class="btn ghost" type="button" data-lab="${k}">Open lab</button></div>`).join("")}</div>`;
+  app.appendChild(el);
+  el.querySelectorAll("[data-lab]").forEach(b=>b.addEventListener("click",()=>{ if(typeof curKeys!=="undefined") curKeys=null; LABS[b.dataset.lab].run(h,route); window.scrollTo(0,0); }));
+}
+new MutationObserver(labsInject).observe(app,{childList:true});
 const ROUTES={concepts:()=>viewObj("concepts"),routing:()=>viewObj("routing"),netops:()=>viewObj("netops"),drill:viewDrill,home:viewHome,security:viewSecurity,ports:viewPorts,subnet:viewSubnet,osi:viewOSI,ladder:viewLadder,qualifier:viewQual,tools:viewTools,media:viewMedia,exam:viewExam,cram:viewCram,progress:viewProgress,acro:viewAcro,pbq:viewPBQ,"pbq-subnet":viewPBQSubnet,"pbq-routing":viewPBQRouting,"pbq-firewall":viewPBQFirewall,"pbq-placement":viewPBQPlacement,"pbq-wireless":viewPBQWireless,"pbq-matching":()=>viewPBQMatching(),"pbq-vlan":viewPBQVlan,"pbq-swport":viewPBQSwport,"pbq-cable":viewPBQCable,"pbq-noc":viewPBQNoc};
+/* remember which module is open, so its landing page can be given its labs card */
+Object.keys(ROUTES).forEach(k=>{ const f=ROUTES[k]; ROUTES[k]=()=>{ labMod=LAB_MODS[k]?k:null; f(); }; });
 /* Grand Architect (all 5 secret badges): a soft RGB glow that slowly cycles colour.
    Inside a Joplin note it is drawn on the tool's own frame (Joplin redraws the page around it);
    elsewhere it is an inset glow around the page. Uses inline styles and the Web Animations API,
@@ -4370,6 +4669,7 @@ function archGlow(){
   try{ if(!reduce) el.animate(fr,{duration:9000,iterations:Infinity}); }catch(e){}
 }
 function route(){
+  migrateScore();
   archGlow();
   if(examTimer){ clearInterval(examTimer); examTimer=null; }
   if(typeof pbqTimer!=="undefined" && pbqTimer){ clearInterval(pbqTimer); pbqTimer=null; }

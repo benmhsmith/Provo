@@ -1,5 +1,25 @@
 # Provo Network+ changelog
 
+## v5.4.0
+- **Mastery is scored by one set of rules in every module**, so no module can be finished in a few minutes:
+  - **Two correct answers.** OSI and Media items need a correct answer in two different question types. Questions in Network Concepts, Routing & Switching, and Network Operations need two correct answers with at least 10 other questions in between.
+  - **One penalty.** A miss takes one credit back from that item until it is mastered. Acronyms and Ports lose one strength dot instead of all of them, and a Security term loses one credit instead of all of them. Tools, the troubleshooting steps, and subnet skills now lose a credit on a miss too.
+  - **Partial progress.** The Acronyms and Ports bars now count every strength dot, not only finished items.
+  - **Question Qualifiers** need 6 different questions per qualifier instead of 4.
+  - **The Exam-Style Drill** counts answers given in the drill or mixed into another module, and no longer counts work done inside modules 04, 06, and 08. After a miss, a question can count again once you have answered 10 others.
+  - **Progress you already earned is kept.** Items, questions, and qualifiers mastered under the old rules stay mastered until you Reset or Prestige.
+- 21 new hands-on labs, the first inside the objective modules. Each module from 02 to 11 now has a Hands-on labs card with at least one drag-and-drop task. A lab solved on the first check counts as one of the correct answers each item needs, never the only one. In modules 04, 05, 06, and 08 the labs are 10% of the module, and each counts in full after three first-try rounds.
+- **02 OSI Model:** Which Layer? and Wrap It Up (encapsulation and decapsulation in order).
+- **03 Ports & Protocols:** Open the Right Port (firewall requests described by what the traffic does).
+- **04 Network Concepts:** Which Appliance?, As a Service, and Topology Match.
+- **05 Subnetting:** Sort the Address (private, public, APIPA, loopback) and Which Class?
+- **06 Routing & Switching:** Longest Prefix Wins (order five matching routes), Routing Match, and Switching Match.
+- **07 Media & Wireless:** Pick the Media and Which Band? (2.4, 5, or 6 GHz).
+- **08 Network Operations:** DNS Record Match, DHCP in Four Steps, and Recovery Match.
+- **09 Security:** Name the Attack and Pick the Defense.
+- **10 Troubleshooting Methodology:** Seven Steps (place a technician's actions on the seven steps).
+- **11 Tools & Commands:** Which Command? and Grab the Right Tool.
+
 ## v5.3.6
 - Exhibit questions in the mini-exams now show their exhibit (the log, table, or command output) under the question. Before, only the question text appeared, which made these questions impossible to answer. The Skill Drill, module practice, and exam review were not affected.
 
