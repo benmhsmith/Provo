@@ -38,7 +38,7 @@ Each exam is released on its own, so check the **Current release** column here r
 | CompTIA Security+ | SY0-701 | **Available** | [v1.5.0](https://github.com/benmhsmith/Provo/releases/tag/security-plus-v1.5.0) | [Provo Security+](certs/security-plus/) |
 | CompTIA CySA+ | CS0-004 | **Available** | [v1.1.0](https://github.com/benmhsmith/Provo/releases/tag/cysa-plus-v1.1.0) | [Provo CySA+](certs/cysa-plus/) |
 | CompTIA A+ Core 1 | 220-1201 | **Available** | [v1.1.0](https://github.com/benmhsmith/Provo/releases/tag/a-plus-core-1-v1.1.0) | [Provo A+ Core 1](certs/a-plus-core-1/) |
-| CompTIA A+ Core 2 | 220-1202 | **Available** | [v1.0.2](https://github.com/benmhsmith/Provo/releases/tag/a-plus-core-2-v1.0.2) | [Provo A+ Core 2](certs/a-plus-core-2/) |
+| CompTIA A+ Core 2 | 220-1202 | **Available** | [v1.1.0](https://github.com/benmhsmith/Provo/releases/tag/a-plus-core-2-v1.1.0) | [Provo A+ Core 2](certs/a-plus-core-2/) |
 | LPI Linux Essentials | 010 (objectives v2.0) | **Available** | [v1.0.0](https://github.com/benmhsmith/Provo/releases/tag/linux-essentials-v1.0.0) | [Provo Linux Essentials](certs/linux-essentials/) |
 
 ## See it in action

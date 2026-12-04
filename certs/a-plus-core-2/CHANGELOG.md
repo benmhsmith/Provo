@@ -1,5 +1,17 @@
 # Provo A+ Core 2 changelog
 
+## v1.1.0
+- 24 new hands-on labs, the first inside the objective modules. Each module from 02 to 10 now has at least one drag-and-drop task beside its questions, and getting a task right on the first check counts toward the terms it uses.
+- **02 Command Line & Scripting:** Which Command? (18 Windows commands) and Whose Script? (six script file types).
+- **03 OS Types, Installs & Windows Editions:** Pick the File System, Install Method, and Which Edition?
+- **04 Windows Tools, Settings & Networking:** Open the Right Tool (15 tools) and Set It Right (power, network, and File Explorer settings).
+- **05 macOS, Linux & Applications:** Which Linux Command? (24 commands), Which File? (five files in /etc), and Mac Match.
+- **06 Security Measures, Malware & Social Engineering:** Name the Malware, Name the Attack, and Which Encryption? (BitLocker, BitLocker To Go, or EFS).
+- **07 Hardening Devices, Networks & Browsers:** Dispose of It, Lock Down the Router, and Browser Fix.
+- **08 Troubleshoot Windows & PC Security:** System File Rescue, a simulated command prompt with five blue-screen aftermaths. Type or pick each command (sfc /scannow, sfc /verifyonly, the DISM health switches, chkdsk, and offline sfc) and read what it prints. Then DLL by Hand, five more jobs at the same prompt where the DLL has to be put back manually: find the file in the CBS log, take ownership, grant permissions, copy a known-good file in, and register or unregister it with regsvr32, including a 32-bit DLL on 64-bit Windows. Also Least Drastic First (put five fixes in order, from the one that loses nothing to a clean install).
+- **09 Troubleshoot Mobile OS & Apps:** Mobile Fix-It and Close, Restart, Reset.
+- **10 Operational Procedures:** By the Book (a change request, and handling evidence), Help Desk Match, and Remote Access Pick.
+
 ## v1.0.2
 - Exhibit questions in the mini-exams now show their exhibit (the log, table, or command output) under the question. Before, only the question text appeared, which made these questions impossible to answer. The Skill Drill, module practice, and exam review were not affected.
 
