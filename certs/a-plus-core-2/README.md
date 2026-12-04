@@ -2,7 +2,7 @@
 
 Provo's study lab for the **CompTIA A+ Core 2 (220-1202)** exam. It drills every exam domain, tracks what you have mastered, and finishes with timed mini-exams weighted to the official domains.
 
-**Current release:** [v1.0.2](https://github.com/benmhsmith/Provo/releases/tag/a-plus-core-2-v1.0.2) · [All A+ Core 2 releases](https://github.com/benmhsmith/Provo/releases?q=a-plus-core-2) · [What changed](CHANGELOG.md)
+**Current release:** [v1.1.0](https://github.com/benmhsmith/Provo/releases/tag/a-plus-core-2-v1.1.0) · [All A+ Core 2 releases](https://github.com/benmhsmith/Provo/releases?q=a-plus-core-2) · [What changed](CHANGELOG.md)
 
 A+ certification takes two exams. This tool covers **Core 2 (220-1202)**. [Core 1 (220-1201)](../a-plus-core-1/) has its own tool.
 
@@ -10,6 +10,7 @@ All 14 modules are open:
 
 - **01 Acronyms:** 101 exam acronyms, asked three ways (spell it out, match the description, what it is), plus a Type it mode.
 - **02 to 10, the objective modules:** 295 terms in 38 topics. Each term is asked several ways: name it, define it, and spot it in a scenario, with wrong answers chosen to be the same kind of thing as the right one. Malware and attacks also ask for the best defense. The two troubleshooting modules ask for each problem's usual fix, from its name and from a scenario.
+- **24 hands-on labs inside modules 02 to 10:** drag-and-drop tasks beside the questions, plus two simulated command prompts in module 08. In System File Rescue you type sfc, DISM, and chkdsk to repair damaged system files after a blue screen; in DLL by Hand you replace and register DLLs yourself with findstr, takeown, icacls, copy, and regsvr32. Which Command? and Whose Script? (02); Pick the File System, Install Method, and Which Edition? (03); Open the Right Tool and Set It Right (04); Which Linux Command?, Which File?, and Mac Match (05); Name the Malware, Name the Attack, and Which Encryption? (06); Dispose of It, Lock Down the Router, and Browser Fix (07); Least Drastic First (08); Mobile Fix-It and Close, Restart, Reset (09); By the Book, Help Desk Match, and Remote Access Pick (10). Getting a task right on the first check counts toward the terms it uses.
 - **11 Question Qualifiers:** 50 help desk questions, 10 each for FIRST, NEXT, BEST, MOST likely, and MINIMUM.
 - **12 Exam-Style Drill:** 208 exam-style questions across all four domains and 36 skills. One question in four in modules 02 to 10 comes from this bank.
 - **13 Performance-Based Questions:** seven simulations, a new variation every run: malware removal in order, the command line, Windows tools, a SOHO router audit, share and NTFS permissions, backups and restores, and a help desk queue.
