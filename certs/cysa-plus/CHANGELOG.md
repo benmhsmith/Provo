@@ -1,5 +1,15 @@
 # Provo CySA+ changelog
 
+## v1.1.0
+- Six new hands-on labs, taking CySA+ from three labs to nine. Getting a lab task right on the first check counts toward the terms it uses.
+- **Find the Bad One** (03 Indicators): six exhibits, including process lists with PIDs and parent PIDs, a connections table, three servers side by side, file activity, and network flows. Pick out the compromised host, process, or address and say what gave it away.
+- **Log Reader** (04 Log Analysis) doubles to 24 logs. The 12 new ones come first and are the plain-text kind an analyst reads on screen: SIEM timelines, IDS and IPS alerts, EDR process trees, firewall, proxy, DHCP, cloud, authentication, and web access logs. The 12 raw XML, JSON, and syslog logs follow.
+- **Patch Queue** (10 Prioritize & Mitigate): five findings from one scan, to put in the order you would fix them. Exposure, active exploitation, EPSS, asset value, compensating controls, and false positives decide the order; the highest CVSS score is never first.
+- **Vector Reader** (10 Prioritize & Mitigate): six CVSS vectors, five in version 3.1 and one in 4.0, read in plain English: who can exploit the flaw, what they gain, and how its location changes the priority.
+- **Which Framework?** (12 Attack Frameworks): sort fifteen analyst jobs to the Cyber Kill Chain, the Diamond Model, or MITRE ATT&CK.
+- **Kill Chain Builder** (12 Attack Frameworks): place the seven events of an attack on their stages. Three attacks.
+- **Action Plan Builder** (13 Incident Response): put the team's six actions in order for a phished password, ransomware, a web shell, and a leaked cloud key.
+
 ## v1.0.7
 - Exhibit questions in the mini-exams now show their exhibit (the log, table, or command output) under the question. Before, only the question text appeared, which made these questions impossible to answer. The Skill Drill, module practice, and exam review were not affected.
 

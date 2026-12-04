@@ -4,9 +4,9 @@
 
 Provo's study lab for the **CompTIA CySA+ CS0-004** exam. It drills every exam objective, tracks what you have mastered, and finishes with timed mini-exams weighted to the official domains.
 
-**Current release:** [v1.0.7](https://github.com/benmhsmith/Provo/releases/tag/cysa-plus-v1.0.7) · [All CySA+ releases](https://github.com/benmhsmith/Provo/releases?q=cysa-plus) · [What changed](CHANGELOG.md)
+**Current release:** [v1.1.0](https://github.com/benmhsmith/Provo/releases/tag/cysa-plus-v1.1.0) · [All CySA+ releases](https://github.com/benmhsmith/Provo/releases?q=cysa-plus) · [What changed](CHANGELOG.md)
 
-Built from the official CompTIA CySA+ CS0-004 Exam Objectives (v2.0): 100 exam-focused acronyms, 302 terms, log-analysis and YARA labs, seven performance-based questions, a 160-question Exam-Style Drill, and 250 analyst scenarios, including the new CS0-004 topics such as reading XML and JSON logs, AI in security operations, EPSS, SBOM and SCA, STRIDE, the Pyramid of Pain, LOLBins, and business email compromise.
+Built from the official CompTIA CySA+ CS0-004 Exam Objectives (v2.0): 100 exam-focused acronyms, 302 terms, nine hands-on labs, seven performance-based questions, a 160-question Exam-Style Drill, and 250 analyst scenarios, including the new CS0-004 topics such as reading XML and JSON logs, AI in security operations, EPSS, SBOM and SCA, STRIDE, the Pyramid of Pain, LOLBins, and business email compromise.
 
 ## What's inside
 
@@ -16,17 +16,17 @@ Built from the official CompTIA CySA+ CS0-004 Exam Objectives (v2.0): 100 exam-f
 |---|---|---|---|
 | 1 · Foundations | 01 Acronyms | The 100 acronyms most likely on the exam, asked three ways | Acronyms |
 | | 02 Architecture, IAM & Data | Logging, OS internals, cloud native, zero trust and SASE, PAM and secrets, data protection, OT/ICS/SCADA | 1.1 |
-| 2 · Detect & analyze | 03 Indicators of Malicious Activity | Network, host, application, cloud, identity, and email indicators, including LOLBins, impossible travel, and BEC | 1.2 |
-| | 04 Log Analysis | XML, JSON, YAML, syslog, and web logs; Windows event IDs and logon types; Zulu time and DST; true, false, and benign positives. Labs: **Log Reader** (12 logs) and **Zulu Time** | 1.1, 1.3, 2.3, 3.3 |
+| 2 · Detect & analyze | 03 Indicators of Malicious Activity | Network, host, application, cloud, identity, and email indicators, including LOLBins, impossible travel, and BEC. Lab: **Find the Bad One** (6 exhibits: pick out the compromised host, process, or address) | 1.2 |
+| | 04 Log Analysis | XML, JSON, YAML, syslog, and web logs; Windows event IDs and logon types; Zulu time and DST; true, false, and benign positives. Labs: **Log Reader** (24 logs: 12 plain-text SIEM, IDS, IPS, EDR, firewall, proxy, and web logs, then 12 raw XML, JSON, and syslog) and **Zulu Time** | 1.1, 1.3, 2.3, 3.3 |
 | | 05 Analysis Tools | Wireshark, tcpdump, Snort, Suricata, Zeek, sandboxes, OTX, MISP, OpenCTI, CyberChef, MXToolbox, EDR/XDR, UEBA, and reading YARA rules. Lab: **YARA Reader** (8 rules) | 1.3 |
 | | 06 Threat Intel & Hunting | Actors, TTPs, ATT&CK heat maps, the Pyramid of Pain, intel confidence, IoC types, STRIDE, threat mapping, deception | 1.4 |
 | | 07 Automation & Efficiency | Playbooks, runbooks, SOAR, IaC, tuning, enrichment, dashboards, APIs, webhooks, plug-ins | 1.5 |
 | | 08 AI in Security Operations | Hallucination, data exposure, poisoning, prompt injection, excessive agency, AI usage policy, NIST AI RMF, EU AI Act, and the six AI use cases | 1.6 |
 | 3 · Vulnerability management | 09 Vulnerability Scanning & Tools | Scan types and planning, baselines, Nmap to Nuclei, ScoutSuite, Prowler, Trivy, Checkov, Atomic Red Team, Caldera | 2.1–2.2 |
-| | 10 Prioritize & Mitigate | CVSS metrics, EPSS, active exploitation, context awareness, mitigation, and validation | 2.3 |
+| | 10 Prioritize & Mitigate | CVSS metrics, EPSS, active exploitation, context awareness, mitigation, and validation. Labs: **Patch Queue** (rank five findings by score, exposure, exploitation, and asset value) and **Vector Reader** (6 CVSS vectors) | 2.3 |
 | | 11 Controls, Risk & AppSec | Control types and functions, risk concepts and strategies, SLOs, SAST, DAST, SAMM, SCA, SBOM | 2.4 |
-| 4 · Respond & report | 12 Attack Frameworks | Cyber Kill Chain, Diamond Model, MITRE ATT&CK | 3.1 |
-| | 13 Incident Response | The seven-phase process, plans and exercises, triage, timelines, evidence, isolation, and root cause | 3.2–3.3 |
+| 4 · Respond & report | 12 Attack Frameworks | Cyber Kill Chain, Diamond Model, MITRE ATT&CK. Labs: **Which Framework?** and **Kill Chain Builder** | 3.1 |
+| | 13 Incident Response | The seven-phase process, plans and exercises, triage, timelines, evidence, isolation, and root cause. Lab: **Action Plan Builder** (4 incidents) | 3.2–3.3 |
 | | 14 Reporting & Communication | Scorecards, action plans, inhibitors to remediation, incident communication, and metrics | 4.1–4.2 |
 | 5 · Exam skills | 15 Question Qualifiers | FIRST, NEXT, BEST, MOST likely, and MINIMUM analyst scenarios | All |
 | | 16 Exam-Style Drill | All 160 original questions across 53 skills, in four styles: direct, scenario, exhibit (logs, scans, SIEM, IDS, EDR), and round best-fit. Drill by skill, domain, Heavy skills, or misses | All |
