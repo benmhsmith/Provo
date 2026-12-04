@@ -1,5 +1,12 @@
 # Provo Network+ changelog
 
+## v5.4.1
+- **Every module opens on one "Choose a mode" menu.** OSI Model and Media & Wireless used to open straight into questions; they now open on a menu like the rest. Subnetting, Network Concepts, Routing & Switching, and Network Operations have the same menu.
+- **Activities are modes in that menu.** The separate "Hands-on labs" card is gone. The drag-and-drop tasks are now called activities, sit in each module's mode list with an Activity tag, and each description says what you do, how many items a round has, and what a round counts for.
+- **Acronyms has a Type it mode.** Type the acronym from its description, or type out what an acronym stands for, in sets of 10 or 20. A correct typed answer adds two strength dots once the acronym already has one, and one dot the first time. Small typos are accepted.
+- **Network Concepts, Routing & Switching, and Network Operations have one Questions mode** in place of the per-skill drills. Sets are ordered so every question can earn credit when it comes up, and "Only ones not yet mastered" is filled out to at least 11 questions. This fixes skills with three questions that could never be mastered.
+- The encapsulation activity in OSI Model is renamed Encapsulation Order.
+
 ## v5.4.0
 - **Mastery is scored by one set of rules in every module**, so no module can be finished in a few minutes:
   - **Two correct answers.** OSI and Media items need a correct answer in two different question types. Questions in Network Concepts, Routing & Switching, and Network Operations need two correct answers with at least 10 other questions in between.
@@ -8,8 +15,8 @@
   - **Question Qualifiers** need 6 different questions per qualifier instead of 4.
   - **The Exam-Style Drill** counts answers given in the drill or mixed into another module, and no longer counts work done inside modules 04, 06, and 08. After a miss, a question can count again once you have answered 10 others.
   - **Progress you already earned is kept.** Items, questions, and qualifiers mastered under the old rules stay mastered until you Reset or Prestige.
-- 21 new hands-on labs, the first inside the objective modules. Each module from 02 to 11 now has a Hands-on labs card with at least one drag-and-drop task. A lab solved on the first check counts as one of the correct answers each item needs, never the only one. In modules 04, 05, 06, and 08 the labs are 10% of the module, and each counts in full after three first-try rounds.
-- **02 OSI Model:** Which Layer? and Wrap It Up (encapsulation and decapsulation in order).
+- 21 new activities, the first inside the objective modules: drag-and-drop matching, sorting, and ordering tasks in modules 02 to 11. An activity round solved on the first check counts as one of the correct answers each item needs, never the only one. In modules 04, 05, 06, and 08 the activities are 10% of the module, and each counts in full after three first-try rounds.
+- **02 OSI Model:** Which Layer? and Encapsulation Order (encapsulation and decapsulation in order).
 - **03 Ports & Protocols:** Open the Right Port (firewall requests described by what the traffic does).
 - **04 Network Concepts:** Which Appliance?, As a Service, and Topology Match.
 - **05 Subnetting:** Sort the Address (private, public, APIPA, loopback) and Which Class?
