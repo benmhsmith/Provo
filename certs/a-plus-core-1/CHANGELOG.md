@@ -1,5 +1,16 @@
 # Provo A+ Core 1 changelog
 
+## v1.1.0
+- 16 new hands-on labs, the first inside the objective modules. Each module from 03 to 10 now has at least one drag-and-drop task beside its questions, and getting a task right on the first check counts toward the terms it uses.
+- **03 Cables, Displays & Power:** Pick the Cable (match 15 jobs to the cable or connector) and Pick the Panel (sort needs and symptoms to IPS, TN, VA, OLED, or Mini-LED).
+- **04 Motherboards, RAM & Storage:** What Plugs In Where? (parts to slots, sockets, and headers) and In the Right Order (the startup sequence, and installing a processor).
+- **05 Printers:** Laser Print Process (the seven steps, by what happens and by which part does it) and Which Printer? (laser, inkjet, thermal, impact, or 3-D).
+- **06 Mobile Devices:** Mobile Match (NFC, tethering and hotspots, MDM and MAM, and more).
+- **07 Networking:** Which Device?, Sort the Address (private, public, or APIPA), DNS & DHCP Match, and Grab the Right Tool.
+- **08 Virtualization & Cloud:** As a Service (IaaS, PaaS, or SaaS) and Virtual Match.
+- **09 Troubleshoot Hardware:** First Things First (put five checks in order, from the quick look to replacing the part).
+- **10 Troubleshoot Networks & Printers:** Print Clinic (fault to fix) and Work Outward (link light, address, gateway, public address, name).
+
 ## v1.0.4
 - Exhibit questions in the mini-exams now show their exhibit (the log, table, or command output) under the question. Before, only the question text appeared, which made these questions impossible to answer. The Skill Drill, module practice, and exam review were not affected.
 
