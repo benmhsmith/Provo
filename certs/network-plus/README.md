@@ -2,7 +2,7 @@
 
 Provo's study lab for the **CompTIA Network+ N10-009** exam. It drills the topics the exam weighs most, tracks what you have mastered, and finishes with timed mini-exams that include performance-based questions (PBQs).
 
-**Current release:** [v5.3.6](https://github.com/benmhsmith/Provo/releases/tag/network-plus-v5.3.6) · [All Network+ releases](https://github.com/benmhsmith/Provo/releases?q=network-plus) · [What changed](CHANGELOG.md)
+**Current release:** [v5.4.0](https://github.com/benmhsmith/Provo/releases/tag/network-plus-v5.4.0) · [All Network+ releases](https://github.com/benmhsmith/Provo/releases?q=network-plus) · [What changed](CHANGELOG.md)
 
 ## What's inside
 
@@ -25,6 +25,8 @@ The lab has 15 modules in 5 stages. Work through them in order.
 | | 13 Exam-Style Drill | All 136 exam-style questions across 25 skills: direct, scenario, exhibit (command output, routing tables, logs), and round best-fit. Practice by skill, domain, Heavy skills, or misses |
 | | 14 Performance-Based Questions | 10 performance-based questions with randomized scenarios |
 | 5 · Test | 15 Mini-Exams | Timed exams with PBQs first, weighted to the official domains |
+
+**21 hands-on labs** sit inside modules 02 to 11, on a Hands-on labs card on each module's page: Which Layer? and Wrap It Up (02); Open the Right Port (03); Which Appliance?, As a Service, and Topology Match (04); Sort the Address and Which Class? (05); Longest Prefix Wins, Routing Match, and Switching Match (06); Pick the Media and Which Band? (07); DNS Record Match, DHCP in Four Steps, and Recovery Match (08); Name the Attack and Pick the Defense (09); Seven Steps (10); Which Command? and Grab the Right Tool (11). A lab solved on the first check counts as one of the correct answers each item needs. In modules 04, 05, 06, and 08 the labs are 10% of the module, and each counts in full after three first-try rounds.
 
 Every objective module also mixes in the new exam-style questions for its objectives, one in every four questions, so you practice the way the exam asks from the first module on. A right answer there also counts in the Exam-Style Drill.
 
