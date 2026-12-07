@@ -2,7 +2,7 @@
 
 Provo's study lab for the **CompTIA Network+ N10-009** exam. It drills the topics the exam weighs most, tracks what you have mastered, and finishes with timed mini-exams that include performance-based questions (PBQs).
 
-**Current release:** [v5.4.1](https://github.com/benmhsmith/Provo/releases/tag/network-plus-v5.4.1) · [All Network+ releases](https://github.com/benmhsmith/Provo/releases?q=network-plus) · [What changed](CHANGELOG.md)
+**Current release:** [v5.5.0](https://github.com/benmhsmith/Provo/releases/tag/network-plus-v5.5.0) · [All Network+ releases](https://github.com/benmhsmith/Provo/releases?q=network-plus) · [What changed](CHANGELOG.md)
 
 ## What's inside
 
@@ -22,7 +22,7 @@ The lab has 15 modules in 5 stages. Work through them in order.
 | 3 · Troubleshooting | 10 Troubleshooting Methodology | The 7-step method and what comes next |
 | | 11 Tools & Commands | Hardware tools and CLI commands, with output and pictures |
 | 4 · Exam skills | 12 Question Qualifiers | FIRST, NEXT, BEST, MOST likely, and MINIMUM questions |
-| | 13 Exam-Style Drill | All 136 exam-style questions across 25 skills: direct, scenario, exhibit (command output, routing tables, logs), and round best-fit. Practice by skill, domain, Heavy skills, or misses |
+| | 13 Exam-Style Drill | All 236 exam-style questions across 25 skills: direct, scenario, exhibit (command output, routing tables, logs), and round best-fit. Practice by skill, domain, Heavy skills, or misses |
 | | 14 Performance-Based Questions | 10 performance-based questions with randomized scenarios |
 | 5 · Test | 15 Mini-Exams | Timed exams with PBQs first, weighted to the official domains |
 

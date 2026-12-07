@@ -1,5 +1,11 @@
 # Provo Network+ changelog
 
+## v5.5.0
+- **100 new exam-style questions.** The bank grows from 136 to 236. The new questions follow the exam's domain weights (15 in Networking Concepts, 22 in Network Implementation, 22 in Network Operations, 17 in Network Security, 24 in Network Troubleshooting), and each one covers an objective item the bank had not asked about. Among them: IPSec ESP, anycast, VLSM, SASE, zero-touch provisioning, configuration drift, floating static routes, static NAT, voice VLANs, SVIs, jumbo frames, band steering, DFS, port-side exhaust, DNSSEC, PTP, reverse lookup zones, the hosts file, IPAM, golden configurations, SIEM, RPO and MTBF, split tunnels, TACACS+, DNS poisoning, on-path attacks, screened subnets, ACL order, PoE budgets and standards, near-end crosstalk, root bridge selection, wrong subnet masks, missing return routes, sticky wireless clients, tcpdump, LLDP, and network taps.
+- 25 of the new questions are exhibits (command output, routing tables, switch and DHCP status), 37 are scenarios, 27 are best-fit, and 11 are direct.
+- The new questions appear in the Exam-Style Drill and the mini-exams, and are mixed one in four into the objective modules. Network Concepts now has 24 questions (was 15), Routing & Switching 29 (was 15), and Network Operations 45 (was 23).
+- No answers are lost. Because the Drill and those three modules now hold more questions, a percentage already earned in them is lower until the new questions are answered.
+
 ## v5.4.1
 - **Every module opens on one "Choose a mode" menu.** OSI Model and Media & Wireless used to open straight into questions; they now open on a menu like the rest. Subnetting, Network Concepts, Routing & Switching, and Network Operations have the same menu.
 - **Activities are modes in that menu.** The separate "Hands-on labs" card is gone. The drag-and-drop tasks are now called activities, sit in each module's mode list with an Activity tag, and each description says what you do, how many items a round has, and what a round counts for.
