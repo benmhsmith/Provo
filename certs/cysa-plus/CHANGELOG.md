@@ -1,5 +1,11 @@
 # Provo CySA+ changelog
 
+## v1.2.0
+- New module 19, Custom Quiz: build your own multiple-choice quiz with no PBQs. Tick "Match the official exam weighting" and choose a number of questions to get the official split (34 / 26 / 24 / 16), or untick it to choose the domains yourself, with a total spread evenly or a number for each domain. Quick sizes include 85 questions, the length of the real exam.
+- Custom quizzes can be timed at 1 minute per question. They are practice only: they have no rank and do not count toward the Mastery Badge.
+- New score report for mini-exams and custom quizzes: the score, the time used, results for each domain beside its official weight, PBQ results, and an optional review of every answer. Add your name, then print it, save it as a PDF from the print window, or download it as a file.
+- The last 10 score reports are kept, and you can reopen them from the Recent results tables.
+
 ## v1.1.0
 - Six new hands-on labs, taking CySA+ from three labs to nine. Getting a lab task right on the first check counts toward the terms it uses.
 - **Find the Bad One** (03 Indicators): six exhibits, including process lists with PIDs and parent PIDs, a connections table, three servers side by side, file activity, and network flows. Pick out the compromised host, process, or address and say what gave it away.
