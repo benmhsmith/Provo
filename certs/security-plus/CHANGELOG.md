@@ -1,5 +1,11 @@
 # Provo Security+ changelog
 
+## v1.6.0
+- New module 15, Custom Quiz: build your own multiple-choice quiz with no PBQs. Tick "Match the official exam weighting" and choose a number of questions to get the official split (12 / 22 / 18 / 28 / 20), or untick it to choose the domains yourself, with a total spread evenly or a number for each domain. Quick sizes include 90 questions, the length of the real exam.
+- Custom quizzes can be timed at 1 minute per question. They are practice only: they have no rank and do not count toward the Mastery Badge.
+- New score report for mini-exams and custom quizzes: the score, the time used, results for each domain beside its official weight, PBQ results, and an optional review of every answer. Add your name, then print it, save it as a PDF from the print window, or download it as a file.
+- The last 10 score reports are kept, and you can reopen them from the Recent results tables.
+
 ## v1.5.0
 - 100 new exam-style questions, bringing the Exam-Style Drill to 269. They follow the SY0-701 domain weights (12 general concepts, 22 threats, 18 architecture, 28 operations, 20 program management) and fill the thinnest objectives first: deception, change management, data protection, automation, asset management, third-party risk, and compliance. Every question uses SY0-701's own terms.
 - 17 of the new questions have exhibits, including command injection, a botnet's command channel, a SYN flood, offline hash cracking, a DMARC reject policy, a zero trust enforcement point, and an SLE calculation.

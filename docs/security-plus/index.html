@@ -578,6 +578,22 @@ html.mobile .hero-art.herocyc{height:158px;justify-self:start}
 @keyframes hclab{0%,100%{opacity:.5}4%,18%{opacity:1}28%{opacity:.5}}
 @media (prefers-reduced-motion: reduce){.hero-art .nh-s{animation:none}.hero-art .nh-s:first-child{opacity:1}.hero-art .hbc.hcl{opacity:1}}
 /*HEROCYC-CSS-END*/
+/*CUSTOMQUIZ-CSS-START*/
+/* Custom Quiz setup and the score report card */
+.repframe{border:1px solid var(--line);border-radius:8px;margin-top:10px;overflow:auto;background:#fff}
+.repprev>summary{cursor:pointer;font-weight:600;margin-top:10px}
+.cq-w{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;margin:12px 0;cursor:pointer}
+.cq-w input{margin-top:4px;width:18px;height:18px;flex:none}
+.cq-w small{display:block;color:var(--muted);font-size:.85rem;font-weight:400}
+.cq-w:has(input:checked){border-color:var(--logo);background:var(--sunk)}
+.cq-t td{vertical-align:middle}
+.cq-t input[type=checkbox]{width:18px;height:18px}
+.cq-t input.ans{width:5.5em;font-size:1rem;padding:6px 8px}
+.cq-t input.ans[readonly]{background:var(--sunk);color:var(--muted)}
+.cq-t tfoot td{font-weight:700;border-bottom:0}
+.cq-chips{display:inline-flex;gap:6px;flex-wrap:wrap}
+html.mobile .cq-t input.ans{width:3.4em;padding:6px}html.mobile .cq-t th:nth-child(3),html.mobile .cq-t td:nth-child(3),html.mobile .cq-t th:nth-child(4),html.mobile .cq-t td:nth-child(4){display:none}html.mobile .cq-t th,html.mobile .cq-t td{padding:6px 5px}html.mobile .cq-t .tag.dom{white-space:nowrap;font-size:.7rem}
+/*CUSTOMQUIZ-CSS-END*/
 </style>
 
 </head>
@@ -1711,6 +1727,7 @@ const MODULES = [
  {id:"drill",n:"12",stage:4,name:"Exam-Style Drill",desc:"All 269 exam-style questions in one place, by skill and domain. You also meet them mixed into every objective module.",covers:"All domains. Practice one skill, one domain, every Heavy skill, or only the round best-fit questions."},
  {id:"pbq",n:"13",stage:4,name:"Performance-Based Questions",desc:"Six exam-style simulations, a new variation every run: CIA and control types, attacks and controls, device placement, a broken site-to-site VPN, key-based SSH, and an outbreak trace.",covers:"Simulated performance-based questions for the Given-a-scenario objectives: 1.1-1.2 controls and the CIA triad, 2.2-2.5 attacks and mitigations, 3.2 secure network design and VPNs, 4.1/4.6 hardening and key-based authentication, and 4.8-4.9 incident response with data sources."},
  {id:"exam",n:"14",stage:5,name:"Mini-Exams",desc:"10, 20, or 40 questions with PBQs first, or every PBQ back to back. Timed and weighted to the official domains.",covers:"All five domains, picked in proportion to CompTIA's weights (12 / 22 / 18 / 28 / 20)."},
+ {id:"custom",n:"15",stage:5,practice:true,name:"Custom Quiz",desc:"Build your own multiple-choice quiz: pick the domains and the number of questions, or match the official exam weighting. No PBQs.",covers:"All five domains, multiple choice only, from the same scenario questions as the mini-exams. Choose your own mix or CompTIA's weights (12 / 22 / 18 / 28 / 20). Ends with a score report you can print, save as a PDF, or download."},
  {id:"cram",n:"",menu:true,name:"Cram Sheet",desc:"The high-yield facts on one page, for the night before.",covers:"The highest-yield facts from every module."},
  {id:"progress",n:"",menu:true,name:"Progress",desc:"Mastery per module and what to study next.",covers:"Progress is stored only in this browser. Clearing browser data or switching devices starts fresh."}
 ];
@@ -1741,7 +1758,7 @@ const RANK_TIP="Module rank, set by your progress: Beginner under 50%, Intermedi
 const PRESTIGE_MAX=20;
 const PRESTIGE_NAMES=["Strong Password","Padlock","Key Pair","Hash","Digital Signature","Firewall","Honeypot","Sandbox","Multifactor","Zero Trust","SIEM","Threat Hunter","Incident Responder","Forensic Analyst","Red Team","Security Architect","Risk Manager","Auditor","Defense in Depth","Chief Information Security Officer"];
 const BADGE_METALS=[{n:"Bronze",a:"#E3A36B",b:"#9C5B2E",ink:"#3A1E08"},{n:"Silver",a:"#E6EBF0",b:"#8C98A6",ink:"#1E2731"},{n:"Gold",a:"#F7D56A",b:"#C0901A",ink:"#3D2A00"},{n:"Platinum",a:"#C9F1F7",b:"#4BA7BD",ink:"#0B3640"}];
-function modulesForMastery(){ return MODULES.filter(m=>!m.menu&&!m.soon); }
+function modulesForMastery(){ return MODULES.filter(m=>!m.menu&&!m.soon&&!m.practice); } /* practice modules (Custom Quiz) have no rank */
 const MASTER_MIN=.8;
 function expertCount(){ return modulesForMastery().filter(m=>{ const ms=mastery(m.id); return ms&&ms.v+1e-9>=MASTER_MIN; }).length; }
 function gmCount(){ return modulesForMastery().filter(m=>{ const ms=mastery(m.id); return ms&&ms.v+1e-9>=1; }).length; }
@@ -2071,7 +2088,7 @@ function viewHome(){
     </a>`;}).join("")}
   </div></section>`).join("")}</div>
   <p class="note" style="margin-top:14px">Progress saves in this browser only. To start over, open Progress and choose Reset all progress.</p>
-  <p class="note">Provo Security+ <span class="badge">v1.5.0</span> · © 2026 Benjamin Smith. All rights reserved.</p>`;
+  <p class="note">Provo Security+ <span class="badge">v1.6.0</span> · © 2026 Benjamin Smith. All rights reserved.</p>`;
 }
 
 /* ---- generic pool runner ---- */
@@ -3489,9 +3506,10 @@ function viewExam(){
   <p class="note">Your module rank is the average of your last ${EXAM_NEED} full exams (20 or 40 questions, or all PBQs). Until you have taken ${EXAM_NEED}, the missing ones count as 0. 10-question exams are for quick practice and do not count toward the rank.</p>
   ${poolN<40?`<div class="callout">The question bank is still being written: <b>${poolN}</b> questions so far. Larger exams use every available question until the bank grows.</div>`:""}
   <div class="q-actions"><button class="btn" id="estart">Start exam</button></div>
-  ${hist.length?`<h3 style="font-size:1.2rem;margin-top:18px">Recent results</h3><div class="tw"><table><thead><tr><th>Date</th><th>Score</th><th>Weakest domain</th></tr></thead><tbody>${hist.map(e=>`<tr><td>${esc(e.date)}</td><td class="mono">${e.score}/${e.total} (${pct(e.score/e.total)}%)</td><td>${esc(e.weak)}</td></tr>`).join("")}</tbody></table></div>`:""}
+  ${hist.length?`<h3 style="font-size:1.2rem;margin-top:18px">Recent results</h3><div class="tw"><table><thead><tr><th>Date</th><th>Score</th><th>Weakest domain</th><th>Report</th></tr></thead><tbody>${hist.map(e=>`<tr><td>${esc(e.date)}</td><td class="mono">${e.score}/${e.total} (${pct(e.score/e.total)}%)</td><td>${esc(e.weak)}</td><td>${e.rid&&repGet(e.rid)?`<button class="chipbtn" type="button" data-rid="${e.rid}">Score report</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:""}
   </div>`;
   curKeys=null;
+  repButtons(app,"exam");
   $("#estart").addEventListener("click",()=>runExam($("#elen").value==="pbq"?"pbq":+$("#elen").value,$("#etime").checked));
 }
 function runExam(len,timed){
@@ -3499,7 +3517,7 @@ function runExam(len,timed){
   const qs=plan.mc?weightedPick(plan.mc):[]; const ans=new Array(qs.length).fill(null);
   const pbqs=examPbqPick(plan.pbq).map(x=>({x,v:x.gen(),sel:null,done:false,orders:{}}));
   const queue=[...pbqs.map(p=>({kind:"pbq",p})),...qs.map((q,k)=>({kind:"mc",k}))];
-  const totalItems=queue.length; let answered=0, timeUp=false, finished=false, cur=null, secs=examMinutes(len)*60;
+  const t0=Date.now(); const totalItems=queue.length; let answered=0, timeUp=false, finished=false, cur=null, secs=examMinutes(len)*60;
   const clockText=()=>timed?`${Math.floor(Math.max(0,secs)/60)}:${String(Math.max(0,secs)%60).padStart(2,"0")} left`:"";
   app.innerHTML=`<a class="back" href="#exam">← Exit exam</a><div class="examtop"><span id="eprog"></span><span class="mono" id="eclock">${clockText()}</span></div><div id="area"></div>`;
   if(timed){ examTimer=setInterval(()=>{ secs--; const c=$("#eclock"); if(c) c.textContent=clockText(); if(secs<=0){ clearInterval(examTimer); examTimer=null; timeUp=true; finish(); } },1000); }
@@ -3540,7 +3558,12 @@ function runExam(len,timed){
     const score=Math.round((mcScore+pbqPts)*10)/10, total=qs.length+PBQ_WEIGHT*pbqs.length, p=total?score/total:0;
     const ds=[1,2,3,4,5].filter(d=>per[d][1]); const weakD=ds.slice().sort((a,b)=>per[a][0]/per[a][1]-per[b][0]/per[b][1])[0];
     if(mode==="student") pr.forEach(r=>{ if(r.p.done||timeUp) (P.pbq[r.p.x.id]=P.pbq[r.p.x.id]||[]).push({score:r.score,total:r.total,at:Date.now(),exam:1}); });
-    P.exams.push({date:new Date().toLocaleDateString(),score,total,full:len!==10,weak:weakD?DOM[weakD]:"All-PBQ exam",pbq:pr.map(r=>({id:r.p.x.id,score:r.score,total:r.total}))}); if(P.exams.length>20) P.exams.shift(); save();
+    /* score report: what the student answered, kept so the report can be printed or reopened later */
+    const R={id:repId(),kind:"mini",when:Date.now(),title:len==="pbq"?"Mini-exam, all PBQs":`Mini-exam, ${len} questions`,mix:qs.length?`Official exam weighting (${WEIGHT_TXT}), PBQs first`:"Every PBQ back to back",timed:!!timed,used:Math.round((Date.now()-t0)/1000),allowed:examMinutes(len)*60,timeUp,score,total,mc:{right:mcScore,total:qs.length},per,
+      pbq:pr.map(r=>({name:r.p.x.name,dom:r.p.x.dom,score:r.score,total:r.total,items:r.p.v.items.map((it,k)=>{ const s=r.p.sel&&r.p.sel[k], has=s!==""&&s!=null; return {q:it.q,c:has?it.o[+s]:"",a:it.o[it.a],ok:has&&+s===it.a}; })})),
+      qs:qs.map((q,k)=>({id:q.id,a:ans[k]}))};
+    repSave(R);
+    P.exams.push({rid:R.id,date:new Date().toLocaleDateString(),score,total,full:len!==10,weak:weakD?DOM[weakD]:"All-PBQ exam",pbq:pr.map(r=>({id:r.p.x.id,score:r.score,total:r.total}))}); if(P.exams.length>20) P.exams.shift(); save();
     const missed=qs.map((q,k)=>({q,k})).filter(o=>ans[o.k]!==o.q.a);
     app.innerHTML=`<a class="back" href="#exam">← Back to exam setup</a>
     <div class="mhead"><h2>Result: ${score} / ${total} (${pct(p)}%)</h2></div>
@@ -3552,6 +3575,7 @@ function runExam(len,timed){
     ${ds.length?`<div class="card" style="margin-top:16px"><h3 style="font-size:1.3rem;margin-bottom:8px">Multiple choice by domain</h3>
     ${ds.map(d=>`<div class="dombar d${d}"><span>${DOM[d]}</span><div class="meter"><i style="width:${pct(per[d][0]/per[d][1])}%"></i></div><span class="mono">${per[d][0]}/${per[d][1]}</span></div>`).join("")}
     <p class="note">Weakest: <b>${esc(DOM[weakD])}</b>. ${DOM_ADVICE[weakD]}</p></div>`:""}
+    ${repCard(R)}
     <div class="card" style="margin-top:16px" id="exrev"><h3 style="font-size:1.3rem;margin:0 0 4px">Review your answers</h3>
       <p class="note" style="margin:0 0 10px">Every PBQ item with its answer and explanation, then every multiple-choice question: why the correct answer is right and why each of the others is wrong.</p>
       <div class="q-actions" style="margin:0 0 6px">${missed.length?`<button class="chipbtn on" type="button" data-rv="missed">Missed (${missed.length})</button>`:""}<button class="chipbtn ${missed.length?"":"on"}" type="button" data-rv="all">All multiple-choice</button></div>
@@ -3565,10 +3589,274 @@ function runExam(len,timed){
       document.querySelectorAll("#exrev [data-rv]").forEach(b=>b.classList.toggle("on",b.dataset.rv===which)); };
     document.querySelectorAll("#exrev [data-rv]").forEach(b=>b.addEventListener("click",()=>rv(b.dataset.rv)));
     rv(missed.length?"missed":"all");
+    repWire(R);
     window.scrollTo(0,0);
   }
   next();
 }
+
+/*CUSTOMQUIZ-START*/
+/* ---- Custom Quiz and score reports (the same code in every CompTIA exam that has them) ----
+   Custom Quiz: multiple choice only, from the same pool as the mini-exams (examPool). With "Match the official exam
+   weighting" on, questions are split by DOMW; with it off, the student picks the domains and how many from each.
+   It is practice: it has no rank and does not count toward the Mastery Badge.
+   Score reports (mini-exams and custom quizzes): the last REP_KEEP are kept in P.reports so a report can be reopened,
+   printed (the browser's Save as PDF) or downloaded as a self-contained HTML file. */
+const CQD=Object.keys(DOMW).map(Number); /* domain numbers, in order */
+const REP_KEEP=10, NAME_KEY="provo-secplus-name";
+/* written like the version badge on the home page so the release script stamps it too */
+const REP_VER='Provo Security+ <span class="badge">v1.6.0</span>'.replace(/<[^>]+>/g,"");
+const REPORT_CSS=`
+.srep{background:#fff;color:#16181B;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:28px 32px;max-width:900px;margin:0 auto;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.srep *{box-sizing:border-box}
+.srep h1{font-size:22px;margin:0;line-height:1.2;color:#16181B}
+.srep h2{font-size:15px;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid #16181B;color:#16181B;text-transform:uppercase;letter-spacing:.05em}
+.srep p{margin:6px 0}
+.srep-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid #16181B;padding-bottom:10px}
+.srep-top small{display:block;color:#5B6270;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.srep-wb{display:flex;height:8px;margin-top:0}
+.srep-meta{display:grid;grid-template-columns:max-content 1fr;gap:3px 16px;margin:14px 0 0}
+.srep-meta dt{color:#5B6270;font-weight:600}
+.srep-meta dd{margin:0}
+.srep-score{display:flex;align-items:center;gap:20px;margin:16px 0 0;padding:14px 18px;border:1.5px solid #16181B;border-radius:8px}
+.srep-score b{font-size:34px;line-height:1;white-space:nowrap}
+.srep-score span{font-size:13px;color:#3A3F48}
+.srep table{border-collapse:collapse;width:100%;font-size:13px}
+.srep th,.srep td{text-align:left;padding:6px 8px;border-bottom:1px solid #D5D9E0;vertical-align:middle;color:#16181B}
+.srep th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#5B6270}
+.srep td.n,.srep th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.srep-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:baseline}
+.srep-bar{display:block;height:8px;background:#E6E9EE;border-radius:4px;min-width:90px;overflow:hidden}
+.srep-bar i{display:block;height:100%}
+.srep-q{border-bottom:1px solid #D5D9E0;padding:10px 0;break-inside:avoid;page-break-inside:avoid}
+.srep-qh{font-size:12px;color:#5B6270;font-weight:600}
+.srep-mark{display:inline-block;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:6px;border:1px solid}
+.srep-mark.ok{color:#17693F;border-color:#17693F;background:#E3F4EA}
+.srep-mark.bad{color:#A42B2B;border-color:#A42B2B;background:#FBE7E7}
+.srep-qt{font-weight:600}
+.srep pre{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#F3F5F8;border:1px solid #D5D9E0;border-radius:6px;padding:8px;white-space:pre-wrap;word-break:break-word;margin:6px 0}
+.srep-x{color:#3A3F48}
+.srep-foot{margin-top:22px;padding-top:8px;border-top:1px solid #D5D9E0;font-size:11.5px;color:#5B6270}
+@page{margin:14mm}
+`;
+const REP_PRINT_CSS=`
+#printrep{display:none}
+@media print{body.printing-rep>*:not(#printrep){display:none!important}body.printing-rep #printrep{display:block}body.printing-rep{background:#fff!important}body.printing-rep .srep{padding:0;max-width:none}}
+`;
+if(!document.getElementById("pv-rep-css")) document.head.appendChild(Object.assign(document.createElement("style"),{id:"pv-rep-css",textContent:REPORT_CSS+REP_PRINT_CSS}));
+
+/* ---- score reports ---- */
+function repList(){ return P.reports||(P.reports=[]); }
+function repSave(R){ const L=repList(); L.push(R); while(L.length>REP_KEEP) L.shift(); save(); }
+function repGet(id){ return repList().find(r=>r.id===id); }
+function repName(){ try{ return localStorage.getItem(NAME_KEY)||""; }catch(e){ return ""; } }
+function repQ(id){ return (repQ.map||(repQ.map=new Map(BANK.concat(QUAL).map(q=>[q.id,q])))).get(id); }
+function repId(){ return "r"+Date.now().toString(36)+rnd(1296).toString(36); }
+function fmtDur(s){ s=Math.max(0,Math.round(s)); const m=Math.floor(s/60); return m?`${m} min ${s%60} s`:`${s} s`; }
+const WEIGHT_TXT=CQD.map(d=>DOMW[d]+"%").join(" / ");
+function reportHTML(R,o){
+  const p=R.total?R.score/R.total:0, when=new Date(R.when), per=R.per||{};
+  const ds=CQD.filter(d=>per[d]&&per[d][1]), mcN=ds.reduce((a,d)=>a+per[d][1],0);
+  const weak=ds.slice().sort((a,b)=>per[a][0]/per[a][1]-per[b][0]/per[b][1])[0];
+  const band=p>=0.8?"On track. Practice scores of 80% or better give a reasonable margin.":p>=0.7?"Close. Aim for a steady 80% or better before booking the exam.":"Keep practicing, starting with the weakest domain below.";
+  const meta=[["Student",o.name?esc(o.name):"______________________________"],
+    ["Date",esc(when.toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})+", "+when.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}))],
+    ["Test",esc(R.title)],["Question mix",esc(R.mix)],
+    ["Time",esc(R.timed?`${fmtDur(R.used)} used of ${fmtDur(R.allowed)}${R.timeUp?" (time ran out)":""}`:`Untimed, ${fmtDur(R.used)} used`)]];
+  const domRows=CQD.map(d=>{ const r=per[d]||[0,0]; return `<tr><td><span class="srep-sw" style="background:${DOMC[d]}"></span>${esc(d+".0 "+DOM_LONG[d])}</td><td class="n">${DOMW[d]}%</td>${r[1]?`<td class="n">${r[1]} (${pct(r[1]/mcN)}%)</td><td class="n">${r[0]} of ${r[1]}</td><td class="n">${pct(r[0]/r[1])}%</td><td><span class="srep-bar"><i style="width:${pct(r[0]/r[1])}%;background:${DOMC[d]}"></i></span></td>`:`<td class="n">0</td><td colspan="3" style="color:#5B6270">Not in this test</td>`}</tr>`; }).join("");
+  const pbq=R.pbq||[];
+  const pbqRows=pbq.map(x=>`<tr><td><span class="srep-sw" style="background:${DOMC[x.dom]||"#888"}"></span>${esc(x.name)}</td><td class="n">${x.score} of ${x.total}</td><td class="n">${pct(x.score/x.total)}%</td><td><span class="srep-bar"><i style="width:${pct(x.score/x.total)}%;background:${DOMC[x.dom]||"#888"}"></i></span></td></tr>`).join("");
+  const mark=(ok,none)=>`<span class="srep-mark ${ok?"ok":"bad"}">${ok?"Correct":none?"Not answered":"Missed"}</span>`;
+  const qs=R.qs||[];
+  let detail="";
+  if(o.review){
+    detail=(pbq.length?`<h2>Performance-based questions: answer review</h2>`+pbq.map(x=>`<div class="srep-q"><p class="srep-qt">${esc(x.name)} · ${x.score} of ${x.total}</p><table><thead><tr><th>Item</th><th>Your answer</th><th>Correct answer</th></tr></thead><tbody>${x.items.map(it=>`<tr><td>${esc(it.q)}</td><td>${it.ok?"✓ ":"✗ "}${it.c?esc(it.c):"Not answered"}</td><td>${esc(it.a)}</td></tr>`).join("")}</tbody></table></div>`).join(""):"")
+    +(qs.length?`<h2>Multiple choice: answer review</h2>`+qs.map((it,k)=>{ const q=repQ(it.id); if(!q) return ""; const ok=it.a===q.a;
+      return `<div class="srep-q"><div class="srep-qh">${mark(ok,it.a==null)}Question ${k+1} · ${esc(DOM[q.d])}</div><p class="srep-qt">${esc(q.q)}</p>${q.h?`<pre>${esc(q.h)}</pre>`:""}${ok?`<p><b>Your answer (correct):</b> ${esc(q.o[q.a])}</p>`:`<p><b>Your answer:</b> ${it.a==null?"Not answered":esc(q.o[it.a])}</p><p><b>Correct answer:</b> ${esc(q.o[q.a])}</p>`}<p class="srep-x">${esc(q.x)}</p></div>`; }).join(""):"");
+  } else if(qs.length){
+    detail=`<h2>Multiple choice: question results</h2><table><thead><tr><th class="n">#</th><th>Domain</th><th>Result</th><th>Question</th></tr></thead><tbody>${qs.map((it,k)=>{ const q=repQ(it.id); if(!q) return ""; return `<tr><td class="n">${k+1}</td><td>${esc(DOM[q.d])}</td><td>${mark(it.a===q.a,it.a==null)}</td><td>${esc(q.q.length>110?q.q.slice(0,107)+"...":q.q)}</td></tr>`; }).join("")}</tbody></table>`;
+  }
+  return `<div class="srep-top"><div><small>Provo · CompTIA Security+ SY0-701</small><h1>Score report</h1></div><div style="text-align:right"><small>${R.kind==="custom"?"Custom quiz":"Mini-exam"}</small></div></div>
+  <div class="srep-wb">${CQD.map(d=>`<span style="flex:${DOMW[d]};background:${DOMC[d]}"></span>`).join("")}</div>
+  <dl class="srep-meta">${meta.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+  <div class="srep-score"><b>${R.score} / ${R.total} · ${pct(p)}%</b><span>${band}${R.mc&&pbq.length&&R.mc.total?` Multiple choice ${R.mc.right} of ${R.mc.total}; PBQs ${Math.round((R.score-R.mc.right)*10)/10} of ${R.total-R.mc.total} points.`:""}</span></div>
+  ${ds.length?`<h2>${pbq.length?"Multiple choice by domain":"Results by exam domain"}</h2><table><thead><tr><th>Domain</th><th class="n">Official weight</th><th class="n">Questions</th><th class="n">Correct</th><th class="n">Score</th><th></th></tr></thead><tbody>${domRows}</tbody></table>
+  ${weak?`<p><b>Weakest domain:</b> ${esc(DOM[weak])} (${pct(per[weak][0]/per[weak][1])}%). ${esc(DOM_ADVICE[weak])}</p>`:""}`:""}
+  ${pbq.length?`<h2>Performance-based questions</h2><table><thead><tr><th>PBQ</th><th class="n">Items correct</th><th class="n">Score</th><th></th></tr></thead><tbody>${pbqRows}</tbody></table>`:""}
+  ${detail}
+  <p class="srep-foot">${esc(REP_VER)}. This is a practice score, not a CompTIA scaled score. The SY0-701 exam is scored from 100 to 900 and passes at 750. Official domain weights: ${WEIGHT_TXT}.</p>`;
+}
+function reportDoc(R,o){
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Provo Security+ score report</title><style>body{margin:0;background:#EEF0F3}${REPORT_CSS}.srep-tools{max-width:900px;margin:0 auto;padding:12px 32px;display:flex;gap:10px;align-items:center;font:14px system-ui,sans-serif;color:#3A3F48}.srep-tools button{font:inherit;font-weight:700;padding:8px 16px;border-radius:8px;border:0;background:#16181B;color:#fff;cursor:pointer}@media print{.srep-tools{display:none}body{background:#fff}.srep{padding:0;max-width:none}}</style></head><body><div class="srep-tools"><button type="button" onclick="window.print()">Print or save as PDF</button><span>In the print window, choose "Save as PDF" as the printer to keep a PDF.</span></div><div class="srep">${reportHTML(R,o)}</div></body></html>`;
+}
+function repCard(R,open){
+  return `<div class="card repcard" style="margin-top:16px"><h3 style="font-size:1.3rem;margin:0 0 4px">Score report</h3>
+  <p class="note" style="margin:0">Print it, save it as a PDF from the print window, or download it as a file you can open, send, or print later.</p>
+  <div class="cfg"><label for="repname">Name on the report</label><input class="ans" id="repname" style="width:min(260px,100%);font-family:inherit;font-size:1rem" autocomplete="name" placeholder="Optional" maxlength="80">
+  <label><input type="checkbox" id="reprev" checked> Include the answer review</label></div>
+  <div class="q-actions"><button class="btn" id="repprint" type="button">Print or save as PDF</button><button class="btn ghost" id="repdl" type="button">Download report</button></div>
+  <p class="note" id="repmsg" role="status" aria-live="polite"></p>
+  <details class="repprev"${open?" open":""}><summary>Preview the report</summary><div class="repframe"><div class="srep" id="repbody"></div></div></details></div>`;
+}
+function repWire(R){
+  const nameI=$("#repname"), revI=$("#reprev"), msg=t=>{ $("#repmsg").textContent=t; };
+  nameI.value=repName();
+  const opts=()=>({name:nameI.value.trim(),review:revI.checked});
+  const draw=()=>{ $("#repbody").innerHTML=reportHTML(R,opts()); };
+  nameI.addEventListener("input",()=>{ try{ localStorage.setItem(NAME_KEY,nameI.value.trim()); }catch(e){} draw(); });
+  revI.addEventListener("change",draw); draw();
+  $("#repprint").addEventListener("click",()=>{
+    let el=document.getElementById("printrep"); if(!el){ el=document.createElement("div"); el.id="printrep"; document.body.appendChild(el); }
+    el.innerHTML=`<div class="srep">${reportHTML(R,opts())}</div>`;
+    document.body.classList.add("printing-rep");
+    const done=()=>{ document.body.classList.remove("printing-rep"); window.removeEventListener("afterprint",done); };
+    window.addEventListener("afterprint",done);
+    msg('In the print window, choose "Save as PDF" as the printer to keep a PDF.');
+    try{ window.print(); }catch(e){ done(); msg("This viewer blocked printing. Use Download report, then open the file and print it."); }
+  });
+  $("#repdl").addEventListener("click",()=>{
+    const t=new Date(R.when), z=n=>String(n).padStart(2,"0");
+    const file=`provo-secplus-score-report-${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}-${z(t.getHours())}${z(t.getMinutes())}.html`;
+    try{ const url=URL.createObjectURL(new Blob([reportDoc(R,opts())],{type:"text/html"})); const a=document.createElement("a"); a.href=url; a.download=file; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),5000);
+      msg(`Downloaded ${file}. Open it in any browser to read it or print it as a PDF.`);
+    }catch(e){ msg("This viewer blocked the download. Use Print or save as PDF instead."); }
+  });
+}
+function repButtons(root,back){ root.querySelectorAll("button[data-rid]").forEach(b=>b.addEventListener("click",()=>viewReport(b.dataset.rid,back))); }
+function viewReport(id,back){
+  const R=repGet(id); if(!R){ (ROUTES[back]||viewHome)(); return; }
+  curKeys=null;
+  app.innerHTML=`<a class="back" href="#${back}">← Back</a><div class="mhead"><h2>${esc(R.title)}: ${R.score} / ${R.total} (${pct(R.total?R.score/R.total:0)}%)</h2></div>${repCard(R,true)}`;
+  repWire(R); window.scrollTo(0,0);
+}
+
+/* ---- Custom Quiz ---- */
+const CQ={};
+function cqPools(){ const by={}; CQD.forEach(d=>by[d]=[]); examPool().forEach(q=>{ if(by[q.d]) by[q.d].push(q); }); return by; }
+/* n questions split by the official weights, largest remainder first (the same rule the mini-exams use) */
+function cqWeighted(n){
+  const raw=CQD.map(d=>({d,v:n*DOMW[d]/100})); raw.forEach(o=>o.n=Math.floor(o.v));
+  let left=n-raw.reduce((a,o)=>a+o.n,0); raw.slice().sort((a,b)=>(b.v-b.n)-(a.v-a.n)).forEach(o=>{ if(left>0){o.n++;left--;} });
+  const out={}; raw.forEach(o=>out[o.d]=o.n); return out;
+}
+/* the largest weighted quiz the bank can fill without breaking the proportions */
+function cqWeightedMax(avail){ let n=CQD.reduce((a,d)=>a+avail[d],0); for(;n>0;n--){ const a=cqWeighted(n); if(CQD.every(d=>a[d]<=avail[d])) return n; } return 0; }
+/* n questions spread evenly over the chosen domains, never more than a domain has */
+function cqEven(n,doms,avail){
+  const out={}; CQD.forEach(d=>out[d]=0); let left=n, open=doms.slice();
+  while(left>0&&open.length){ const share=Math.max(1,Math.floor(left/open.length)); let moved=0;
+    for(const d of open){ if(left<=0) break; const add=Math.min(share,avail[d]-out[d],left); out[d]+=add; left-=add; moved+=add; }
+    open=open.filter(d=>out[d]<avail[d]); if(!moved) break; }
+  return out;
+}
+function viewCustom(){
+  const m=M("custom");
+  if(examTimer){ clearInterval(examTimer); examTimer=null; }
+  curKeys=null;
+  const by=cqPools(), avail={}; CQD.forEach(d=>avail[d]=by[d].length);
+  const poolN=CQD.reduce((a,d)=>a+avail[d],0), wMax=cqWeightedMax(avail);
+  const S=CQ; if(!S.init){ S.init=true; S.weighted=true; S.timed=true; S.n=Math.min(20,wMax); S.on={}; CQD.forEach(d=>S.on[d]=true); S.per=cqWeighted(S.n); }
+  const hist=repList().filter(r=>r.kind==="custom").slice(-5).reverse();
+  const chips=[10,20,40,90].filter(n=>n<=wMax);
+  app.innerHTML=modHead(m,"",true)+`<div class="card"><h3 style="font-size:1.4rem">Build a custom quiz</h3>
+  <p class="note" style="margin:.2em 0 0">Multiple choice only, with no PBQs. Questions come from the same ${poolN} scenario questions the mini-exams use, and you get a score report at the end.</p>
+  <label class="cq-w" for="cqw"><input type="checkbox" id="cqw"><span><b>Match the official exam weighting</b><small>Checked: questions come from every domain in CompTIA's proportions (${WEIGHT_TXT}). Unchecked: you choose the domains and how many questions come from each.</small></span></label>
+  <div class="cfg"><label for="cqn">Number of questions</label><input class="ans" id="cqn" type="number" min="1" max="${poolN}" step="1" inputmode="numeric" style="width:6.5em">
+  <span class="cq-chips">${chips.map(n=>`<button class="chipbtn" type="button" data-n="${n}">${n}${n===90?" (exam length)":""}</button>`).join("")}<button class="chipbtn" type="button" data-n="max">Max</button></span></div>
+  <div class="tw" style="margin:8px 0"><table class="cq-t"><thead><tr><th>Include</th><th>Domain</th><th>Official weight</th><th>Available</th><th>Questions</th></tr></thead>
+  <tbody>${CQD.map(d=>`<tr><td><input type="checkbox" id="cqd${d}" data-d="${d}" aria-label="Include ${esc(DOM_LONG[d])}"></td><td><label for="cqd${d}">${domTag(d)}</label></td><td class="mono">${DOMW[d]}%</td><td class="mono">${avail[d]}</td><td><input class="ans" type="number" min="0" max="${avail[d]}" step="1" inputmode="numeric" id="cqc${d}" data-d="${d}" aria-label="Questions from ${esc(DOM_LONG[d])}"></td></tr>`).join("")}</tbody>
+  <tfoot><tr><td></td><td>Total</td><td></td><td class="mono">${poolN}</td><td class="mono" id="cqtot"></td></tr></tfoot></table></div>
+  <p class="note" id="cqhelp"></p>
+  <div class="cfg"><label><input type="checkbox" id="cqt"> Timed, 1 minute per question</label></div>
+  <div class="callout" id="cqsum"></div>
+  <div class="q-actions"><button class="btn" id="cqgo" type="button">Start quiz</button></div>
+  ${hist.length?`<h3 style="font-size:1.2rem;margin-top:18px">Recent custom quizzes</h3><div class="tw"><table><thead><tr><th>Date</th><th>Score</th><th>Question mix</th><th>Report</th></tr></thead><tbody>${hist.map(r=>`<tr><td>${esc(new Date(r.when).toLocaleDateString())}</td><td class="mono">${r.score}/${r.total} (${pct(r.score/r.total)}%)</td><td>${esc(r.mix)}</td><td><button class="chipbtn" type="button" data-rid="${r.id}">Score report</button></td></tr>`).join("")}</tbody></table></div>`:""}
+  </div>`;
+  const nI=$("#cqn"), wI=$("#cqw"), tI=$("#cqt");
+  const onDoms=()=>CQD.filter(d=>S.on[d]);
+  const total=()=>CQD.reduce((a,d)=>a+(S.per[d]||0),0);
+  const maxNow=()=>S.weighted?wMax:onDoms().reduce((a,d)=>a+avail[d],0);
+  const int=v=>{ const n=parseInt(v,10); return isNaN(n)||n<0?0:n; };
+  function setTotal(n){ n=Math.min(int(n),maxNow()); S.per=S.weighted?cqWeighted(n):cqEven(n,onDoms(),avail); S.n=total(); }
+  function sync(skip){
+    const tot=total();
+    wI.checked=S.weighted; tI.checked=S.timed;
+    if(skip!==nI) nI.value=tot||"";
+    nI.max=maxNow();
+    CQD.forEach(d=>{ const c=$("#cqd"+d), i=$("#cqc"+d); c.checked=S.weighted||!!S.on[d]; c.disabled=S.weighted; i.readOnly=S.weighted; if(skip!==i) i.value=S.per[d]||0; });
+    $("#cqtot").textContent=tot;
+    $("#cqhelp").textContent=S.weighted?`The split follows the official weights to the nearest whole question. The bank can fill a weighted quiz of up to ${wMax} questions.`:"Tick the domains you want. Type a total to spread it evenly across the ticked domains, or type a number beside any domain to set it yourself.";
+    const parts=CQD.filter(d=>S.per[d]).map(d=>`${esc(DOM[d])}: <b>${S.per[d]}</b> (${pct(S.per[d]/tot)}%)`);
+    $("#cqsum").innerHTML=tot?`<b>${tot} question${tot>1?"s":""}</b>, ${S.weighted?"official exam weighting":"your own mix"}, ${S.timed?`${tot} minute${tot>1?"s":""}`:"untimed"}.<br>${parts.join(" · ")}`:(S.weighted?"Enter the number of questions.":"Tick at least one domain and enter the number of questions.");
+    $("#cqgo").disabled=!tot;
+    app.querySelectorAll(".cq-chips .chipbtn").forEach(b=>b.classList.toggle("on",(b.dataset.n==="max"?maxNow():+b.dataset.n)===tot&&tot>0));
+  }
+  wI.addEventListener("change",()=>{ S.weighted=wI.checked; if(S.weighted){ CQD.forEach(d=>S.on[d]=true); setTotal(total()||S.n||20); } sync(); });
+  tI.addEventListener("change",()=>{ S.timed=tI.checked; sync(); });
+  nI.addEventListener("input",()=>{ setTotal(nI.value); sync(nI); });
+  nI.addEventListener("change",()=>sync());
+  app.querySelectorAll(".cq-chips .chipbtn").forEach(b=>b.addEventListener("click",()=>{ setTotal(b.dataset.n==="max"?maxNow():+b.dataset.n); sync(); }));
+  CQD.forEach(d=>{
+    $("#cqd"+d).addEventListener("change",e=>{ if(S.weighted) return; const want=total()||S.n||20; S.on[d]=e.target.checked; setTotal(want); sync(); });
+    const i=$("#cqc"+d);
+    i.addEventListener("input",()=>{ if(S.weighted) return; S.per[d]=Math.min(int(i.value),avail[d]); S.on[d]=S.per[d]>0; S.n=total(); sync(i); });
+    i.addEventListener("change",()=>sync());
+  });
+  $("#cqgo").addEventListener("click",()=>{
+    let qs=[]; CQD.forEach(d=>{ qs=qs.concat(shuffle(by[d].slice()).slice(0,S.per[d]||0)); });
+    if(qs.length) runCustom(shuffle(qs),{weighted:S.weighted,timed:S.timed,per:Object.assign({},S.per)});
+  });
+  repButtons(app,"custom");
+  sync();
+}
+function runCustom(qs,cfg){
+  const ans=new Array(qs.length).fill(null), t0=Date.now(), allowed=qs.length*60;
+  let secs=allowed, k=0, finished=false, timeUp=false;
+  const clockText=()=>cfg.timed?`${Math.floor(Math.max(0,secs)/60)}:${String(Math.max(0,secs)%60).padStart(2,"0")} left`:"";
+  app.innerHTML=`<a class="back" href="#custom">← Exit quiz</a><div class="examtop"><span id="eprog"></span><span class="mono" id="eclock">${clockText()}</span></div><div id="area"></div>`;
+  if(cfg.timed){ examTimer=setInterval(function(){ if(!app.isConnected){ clearInterval(examTimer); examTimer=null; return; } secs--; const c=$("#eclock"); if(c) c.textContent=clockText(); if(secs<=0){ clearInterval(examTimer); examTimer=null; timeUp=true; finish(); } },1000); }
+  function show(){
+    const q=qs[k]; $("#eprog").textContent=`Question ${k+1} of ${qs.length} · custom quiz`;
+    choiceQ($("#area"),{meta:domTag(q.d),prompt:esc(q.q)+logBlock(q.h),options:q.o,answer:q.a,explain:esc(q.x),deferred:true,nextLabel:k+1<qs.length?"Next":"Finish",
+      onSelect:v=>{ans[k]=v;},onNext:v=>{ ans[k]=v; k++; if(k<qs.length) show(); else finish(); }});
+  }
+  function finish(){
+    if(finished) return; finished=true;
+    if(examTimer){ clearInterval(examTimer); examTimer=null; }
+    curKeys=null;
+    const per={}; CQD.forEach(d=>per[d]=[0,0]); let score=0;
+    qs.forEach((q,i)=>{ per[q.d][1]++; if(ans[i]===q.a){ per[q.d][0]++; score++; } });
+    const total=qs.length, p=score/total, ds=CQD.filter(d=>per[d][1]);
+    const weakD=ds.slice().sort((a,b)=>per[a][0]/per[a][1]-per[b][0]/per[b][1])[0];
+    const mix=cfg.weighted?`Official exam weighting (${WEIGHT_TXT})`:"Custom mix: "+ds.map(d=>`${DOM[d]} ${per[d][1]}`).join(", ");
+    const R={id:repId(),kind:"custom",when:Date.now(),title:`Custom quiz, ${total} question${total>1?"s":""}`,mix,timed:!!cfg.timed,used:Math.round((Date.now()-t0)/1000),allowed,timeUp,score,total,mc:{right:score,total},per,qs:qs.map((q,i)=>({id:q.id,a:ans[i]}))};
+    repSave(R);
+    const missed=qs.map((q,i)=>({q,k:i})).filter(o=>ans[o.k]!==o.q.a);
+    app.innerHTML=`<a class="back" href="#custom">← Back to quiz setup</a>
+    <div class="mhead"><h2>Result: ${score} / ${total} (${pct(p)}%)</h2></div>
+    ${timeUp?`<div class="callout"><b>Time ran out.</b> Unanswered questions count as wrong.</div>`:""}
+    <div class="callout">${p>=0.8?"On track. Practice scores of 80%+ give a reasonable margin.":p>=0.7?"Close. Aim for a steady 80%+ before booking the exam.":"Keep drilling, starting with the weakest domain below."} <span class="note">Custom quizzes are for practice and do not change your module ranks.</span></div>
+    <div class="card" style="margin-top:16px"><h3 style="font-size:1.3rem;margin-bottom:8px">Results by domain</h3>
+    ${ds.map(d=>`<div class="dombar d${d}"><span>${DOM[d]}</span><div class="meter"><i style="width:${pct(per[d][0]/per[d][1])}%"></i></div><span class="mono">${per[d][0]}/${per[d][1]}</span></div>`).join("")}
+    <p class="note">${esc(mix)}.${ds.length>1?` Weakest: <b>${esc(DOM[weakD])}</b>. ${DOM_ADVICE[weakD]}`:""}</p></div>
+    ${repCard(R)}
+    <div class="card" style="margin-top:16px" id="exrev"><h3 style="font-size:1.3rem;margin:0 0 4px">Review your answers</h3>
+      <p class="note" style="margin:0 0 10px">Why the correct answer is right and why each of the others is wrong.</p>
+      <div class="q-actions" style="margin:0 0 6px">${missed.length?`<button class="chipbtn on" type="button" data-rv="missed">Missed (${missed.length})</button>`:""}<button class="chipbtn ${missed.length?"":"on"}" type="button" data-rv="all">All questions</button></div>
+      <div id="exrevlist"></div></div>
+    <div class="q-actions"><a class="btn" href="#custom" style="text-decoration:none">Build another</a></div>`;
+    const rv=which=>{ const list=qs.map((q,i)=>({q,k:i})).filter(o=>which==="all"||ans[o.k]!==o.q.a);
+      $("#exrevlist").innerHTML=list.map(o=>{ const a=ans[o.k], ok=a===o.q.a;
+        return `<div class="miss"><div class="q-meta">${domTag(o.q.d)}<span class="tag" style="color:var(--${ok?"ok":"bad"});border-color:var(--${ok?"ok":"bad"})">${ok?"Correct":a===null?"Not answered":"Missed"}</span><span class="tag">Question ${o.k+1}</span></div><p style="margin:.3em 0"><b>${esc(o.q.q)}</b></p>${logBlock(o.q.h)}${whyList({options:o.q.o,answer:o.q.a,why:o.q.w&&o.q.w.map(esc),explain:esc(o.q.x),sel:a})}</div>`; }).join("");
+      document.querySelectorAll("#exrev [data-rv]").forEach(b=>b.classList.toggle("on",b.dataset.rv===which)); };
+    document.querySelectorAll("#exrev [data-rv]").forEach(b=>b.addEventListener("click",()=>rv(b.dataset.rv)));
+    rv(missed.length?"missed":"all");
+    repWire(R);
+    window.scrollTo(0,0);
+  }
+  show();
+}
+/*CUSTOMQUIZ-END*/
 
 /* ---- Cram ---- */
 function viewCram(){
@@ -4069,7 +4357,7 @@ function tagTint(root){
   new MutationObserver(()=>{ if(!q){ q=true; requestAnimationFrame(run); } }).observe(document.documentElement,{childList:true,subtree:true});
   if(document.readyState!=="loading") run(); else document.addEventListener("DOMContentLoaded",run); })();
 /*THEME-END*/
-const ROUTES={drill:viewDrill,home:viewHome,acro:viewAcro,qualifier:viewQual,pbq:viewCPBQ,exam:viewExam,cram:viewCram,progress:viewProgress,guide:viewGuide};
+const ROUTES={drill:viewDrill,home:viewHome,acro:viewAcro,qualifier:viewQual,pbq:viewCPBQ,exam:viewExam,custom:viewCustom,cram:viewCram,progress:viewProgress,guide:viewGuide};
 Object.keys(TERMSETS).forEach(k=>{ ROUTES[k]=()=>viewTerms(k); });
 /* Grand Architect (all 5 secret badges): a soft RGB glow that slowly cycles colour.
    Inside a Joplin note it is drawn on the tool's own frame (Joplin redraws the page around it);
